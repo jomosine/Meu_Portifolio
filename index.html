@@ -1,50 +1,90 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Portfólio — José Mota e Silva Neto</title>
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('portfolio_theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        }
+        var savedLang = localStorage.getItem('portfolio_lang');
+        if (savedLang === 'en' || savedLang === 'pt-BR') {
+          document.documentElement.setAttribute('lang', savedLang);
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script src="script.js?v=6" defer></script>
 </head>
 
 <body>
-  <nav class="topbar" aria-label="Navegação principal">
+  <nav class="topbar" aria-label="Navegação principal" data-i18n-aria="nav.aria">
     <div class="topbar-inner">
       <a class="brand" href="#topo"><span class="brand-accent">&lt;</span>mota.neto<span class="brand-accent">/&gt;</span></a>
       <ul class="nav-links">
-        <li><a href="#objetivo">Objetivo</a></li>
-        <li><a href="#experiencia">Experiência</a></li>
-        <li><a href="#formacao">Formação</a></li>
-        <li><a href="#conhecimentos">Skills</a></li>
-        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#objetivo" data-i18n="nav.objective">Objetivo</a></li>
+        <li><a href="#experiencia" data-i18n="nav.experience">Experiência</a></li>
+        <li><a href="#formacao" data-i18n="nav.education">Formação</a></li>
+        <li><a href="#conhecimentos" data-i18n="nav.skills">Skills</a></li>
+        <li><a href="#projetos" data-i18n="nav.projects">Projetos</a></li>
+        <li><a href="#contato" data-i18n="nav.contact">Contato</a></li>
       </ul>
-      <button class="print-btn" type="button" onclick="window.print()" title="Salvar ou imprimir em PDF">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <polyline points="6 9 6 2 18 2 18 9"></polyline>
-          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
-          <rect x="6" y="14" width="12" height="8"></rect>
-        </svg>
-        <span>Salvar PDF</span>
-      </button>
+      <div class="topbar-controls">
+        <div class="lang-switch" role="group" aria-label="Selecionar idioma" data-i18n-aria="controls.langAria">
+          <button type="button" class="lang-btn is-active" data-lang="pt-BR" aria-pressed="true">PT</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Alternar para tema claro" aria-pressed="false" title="Alternar tema">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button id="print-btn" class="print-btn" type="button" title="Salvar ou imprimir em PDF" data-i18n-title="controls.printTitle">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span data-i18n="controls.savePdf">Salvar PDF</span>
+        </button>
+      </div>
     </div>
   </nav>
 
   <div class="container" id="topo">
-    <header class="site-header" aria-label="Informações pessoais">
+    <header class="site-header" aria-label="Informações pessoais" data-i18n-aria="hero.aria">
       <div class="photo-wrap">
         <img class="profile-photo" src="foto-perfil.jpg" alt="Foto de José Mota e Silva Neto">
       </div>
       <div class="contact">
         <div class="status-badge">
           <span class="status-dot" aria-hidden="true"></span>
-          <span>Disponível para estágio ou vaga júnior</span>
+          <span data-i18n="hero.status">Disponível para estágio ou vaga júnior</span>
         </div>
         <h1>JOSÉ MOTA E SILVA NETO</h1>
-        <p class="headline">Análise e Desenvolvimento de Sistemas • Full Stack • Análise de Dados</p>
+        <p class="headline" data-i18n="hero.headline">Análise e Desenvolvimento de Sistemas • Full Stack • Análise de Dados</p>
         <p class="location">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
@@ -67,6 +107,13 @@
               <polyline points="22,6 12,13 2,6"></polyline>
             </svg>
             <span>jomosine@hotmail.com</span>
+          </a>
+
+          <a class="action-pill action-pill--whatsapp js-whatsapp-link" href="https://wa.me/5585985221780?text=Ol%C3%A1%2C%20Jos%C3%A9%20Mota!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+              <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .15 5.34.15 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.85 11.85 0 0 0 5.73 1.46h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.46-8.41zM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.45-4.44 9.89-9.88 9.89zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.48-1.75-1.65-2.04-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"></path>
+            </svg>
+            <span>WhatsApp</span>
           </a>
 
           <a class="action-pill action-pill--primary" href="https://www.linkedin.com/in/mota-neto-data/" target="_blank" rel="noopener noreferrer">
@@ -92,114 +139,125 @@
       <section class="panel objective-panel" id="objetivo" aria-labelledby="objetivo-title">
         <div class="section-heading">
           <span class="section-tag">// 01</span>
-          <h2 id="objetivo-title">Objetivo</h2>
+          <h2 id="objetivo-title" data-i18n="objective.title">Objetivo</h2>
         </div>
-        <p class="objective-text">
-          Estudante de <strong>Análise e Desenvolvimento de Sistemas</strong> e <strong>Programação Full Stack</strong>,
-          em transição de carreira para a área de Tecnologia da Informação. Busco oportunidade como
-          <strong>Estagiário ou Desenvolvedor Júnior</strong>, com foco em <strong>Desenvolvimento Web e Análise de Dados</strong>,
-          onde possa aplicar lógica, disciplina, capacidade de aprendizado rápido e evolução contínua em ambientes colaborativos.
+        <p class="objective-text" data-i18n-html="objective.body">
+          Estudante de <strong>Análise e Desenvolvimento de Sistemas</strong> e <strong>Desenvolvedor Full Stack</strong>.
+          Busco oportunidade como <strong>Estagiário ou Desenvolvedor Júnior</strong>, com foco em
+          <strong>Desenvolvimento Web e Análise de Dados</strong>, onde possa aplicar lógica, disciplina,
+          capacidade de aprendizado rápido e evolução contínua em ambientes colaborativos.
         </p>
       </section>
 
       <section class="panel" id="experiencia" aria-labelledby="experiencia-title">
         <div class="section-heading">
           <span class="section-tag">// 02</span>
-          <h2 id="experiencia-title">Experiência Profissional</h2>
+          <h2 id="experiencia-title" data-i18n="exp.title">Experiência Profissional</h2>
         </div>
 
-        <div class="timeline">
-          <article class="timeline-item timeline-item--highlight">
-            <div class="entry-header">
-              <div>
-                <div class="title-row">
-                  <h3>Suporte de TI e Desenvolvimento</h3>
-                  <span class="badge-live">Atual • TI &amp; IA</span>
+        <div class="exp-tabs" role="tablist" aria-label="Categorias de experiência profissional" data-i18n-aria="exp.tabsAria">
+          <button id="tab-exp-current" class="exp-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="panel-exp-current" data-i18n="exp.tabCurrent">Experiência Atual</button>
+          <button id="tab-exp-previous" class="exp-tab" type="button" role="tab" aria-selected="false" aria-controls="panel-exp-previous" data-i18n="exp.tabPrevious">Experiências Anteriores (3)</button>
+        </div>
+
+        <div id="panel-exp-current" class="exp-tabpanel" role="tabpanel" aria-labelledby="tab-exp-current">
+          <div class="timeline">
+            <article class="timeline-item timeline-item--highlight">
+              <div class="entry-header">
+                <div>
+                  <div class="title-row">
+                    <h3 data-i18n="exp.role1">Suporte de TI e Desenvolvimento</h3>
+                    <span class="badge-live" data-i18n="exp.badge1">Atual • TI &amp; IA</span>
+                  </div>
+                  <p class="org">Campêlo Advogados e Associados</p>
                 </div>
-                <p class="org">Campêlo Advogados e Associados</p>
+                <span class="period">2026</span>
               </div>
-              <span class="period">2026</span>
-            </div>
-            <ul>
-              <li>Contribuí para o desenvolvimento de uma ferramenta de gestão interna do zero e sob medida para atender às necessidades específicas da equipe, otimizando os fluxos de trabalho e o acompanhamento de demandas.</li>
-              <li>Faço o onboarding e o treinamento de novos clientes e funcionários na plataforma de CRM exclusiva do escritório, garantindo a rápida adoção e o uso eficiente do sistema.</li>
-              <li>Conduzo reuniões de alinhamento com as áreas de negócio para mapear necessidades e ajustar os prompts dos agentes de atendimento de Inteligência Artificial.</li>
-            </ul>
-          </article>
+              <ul>
+                <li data-i18n="exp.role1.b1">Contribuí para o desenvolvimento de uma ferramenta de gestão interna do zero e sob medida para atender às necessidades específicas da equipe, otimizando os fluxos de trabalho e o acompanhamento de demandas.</li>
+                <li data-i18n="exp.role1.b2">Faço o onboarding e o treinamento de novos clientes e funcionários na plataforma de CRM exclusiva do escritório, garantindo a rápida adoção e o uso eficiente do sistema.</li>
+                <li data-i18n="exp.role1.b3">Conduzo reuniões de alinhamento com as áreas de negócio para mapear necessidades e ajustar os prompts dos agentes de atendimento de Inteligência Artificial.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
 
-          <article class="timeline-item">
-            <div class="entry-header">
-              <div>
-                <h3>Motorista por Aplicativos</h3>
-                <p class="org">Uber/99POP — Fortaleza/CE</p>
+        <div id="panel-exp-previous" class="exp-tabpanel" role="tabpanel" aria-labelledby="tab-exp-previous" hidden>
+          <div class="timeline">
+            <article class="timeline-item">
+              <div class="entry-header">
+                <div>
+                  <h3 data-i18n="exp.role2">Motorista por Aplicativos</h3>
+                  <p class="org">Uber/99POP — Fortaleza/CE</p>
+                </div>
+                <span class="period">2017 – 2025</span>
               </div>
-              <span class="period">2017 – 2025</span>
-            </div>
-            <ul>
-              <li>Resolução de problemas em tempo real e atendimento direto ao cliente com comunicação clara.</li>
-              <li>Elevada disciplina, responsabilidade, gestão de tempo, trabalho sob pressão e foco em metas.</li>
-            </ul>
-          </article>
+              <ul>
+                <li data-i18n="exp.role2.b1">Resolução de problemas em tempo real e atendimento direto ao cliente com comunicação clara.</li>
+                <li data-i18n="exp.role2.b2">Elevada disciplina, responsabilidade, gestão de tempo, trabalho sob pressão e foco em metas.</li>
+              </ul>
+            </article>
 
-          <article class="timeline-item">
-            <div class="entry-header">
-              <div>
-                <h3>Comitê Organizador (Nacional)</h3>
-                <p class="org">Jogos Escolares da Juventude</p>
+            <article class="timeline-item">
+              <div class="entry-header">
+                <div>
+                  <h3 data-i18n="exp.role3">Comitê Organizador (Nacional)</h3>
+                  <p class="org">Jogos Escolares da Juventude</p>
+                </div>
+                <span class="period">2014 – 2017</span>
               </div>
-              <span class="period">2014 – 2017</span>
-            </div>
-            <ul>
-              <li>Atuação nos setores Operacional e Transportes, organizando processos e logística.</li>
-              <li>Trabalho em equipe multidisciplinar e cumprimento rigoroso de prazos organizacionais.</li>
-            </ul>
-          </article>
+              <ul>
+                <li data-i18n="exp.role3.b1">Atuação nos setores Operacional e Transportes, organizando processos e logística.</li>
+                <li data-i18n="exp.role3.b2">Trabalho em equipe multidisciplinar e cumprimento rigoroso de prazos organizacionais.</li>
+              </ul>
+            </article>
 
-          <article class="timeline-item">
-            <div class="entry-header">
-              <div>
-                <h3>Estágio - Matemática e Física</h3>
-                <p class="org">Colégio Antares — Fortaleza/CE</p>
+            <article class="timeline-item">
+              <div class="entry-header">
+                <div>
+                  <h3 data-i18n="exp.role4">Estágio - Matemática e Física</h3>
+                  <p class="org">Colégio Antares — Fortaleza/CE</p>
+                </div>
+                <span class="period">2005 – 2006</span>
               </div>
-              <span class="period">2005 – 2006</span>
-            </div>
-            <ul>
-              <li>Apoio ao ensino e resolução de exercícios, desenvolvendo didática e lógica explicativa.</li>
-            </ul>
-          </article>
+              <ul>
+                <li data-i18n="exp.role4.b1">Apoio ao ensino e resolução de exercícios, desenvolvendo didática e lógica explicativa.</li>
+              </ul>
+            </article>
+          </div>
         </div>
       </section>
 
       <section class="panel" id="formacao" aria-labelledby="formacao-title">
         <div class="section-heading">
           <span class="section-tag">// 03</span>
-          <h2 id="formacao-title">Formação Acadêmica e Cursos em Tecnologia</h2>
+          <h2 id="formacao-title" data-i18n="edu.title">Formação Acadêmica e Cursos em Tecnologia</h2>
         </div>
 
         <div class="edu-grid">
           <article class="edu-card">
-            <span class="period">Ago/2026 – Em andamento</span>
-            <h3>Análise e Desenvolvimento de Sistemas</h3>
+            <span class="period" data-i18n="edu.p1">Ago/2026 – Em andamento</span>
+            <h3 data-i18n="edu.c1">Análise e Desenvolvimento de Sistemas</h3>
             <p class="org">Unigrande — Aquiraz/CE</p>
           </article>
 
           <article class="edu-card">
-            <span class="period">Fev/2025 – Jun/2026</span>
-            <h3>Programação Full Stack</h3>
+            <span class="period" data-i18n="edu.p2">Fev/2025 – Jun/2026</span>
+            <h3 data-i18n="edu.c2">Programação Full Stack</h3>
             <p class="org">Infinity School — Fortaleza/CE</p>
           </article>
 
           <article class="edu-card">
-            <span class="period">Ago/2025 – Em curso</span>
+            <span class="period" data-i18n="edu.p3">Ago/2025 – Em curso</span>
             <h3>Data Science</h3>
             <p class="org">Codi Academy — Juiz de Fora/MG</p>
           </article>
 
           <article class="edu-card">
-            <span class="period period--muted">Curso trancado</span>
-            <h3>Matemática</h3>
+            <span class="period period--muted" data-i18n="edu.p4">Curso trancado</span>
+            <h3 data-i18n="edu.c4">Matemática</h3>
             <p class="org">Universidade Federal do Ceará (UFC) — Fortaleza/CE</p>
-            <p class="edu-note">Forte base em raciocínio lógico e resolução de problemas.</p>
+            <p class="edu-note" data-i18n="edu.note4">Forte base em raciocínio lógico e resolução de problemas.</p>
           </article>
         </div>
       </section>
@@ -207,28 +265,62 @@
       <section class="panel" id="conhecimentos" aria-labelledby="conhecimentos-title">
         <div class="section-heading">
           <span class="section-tag">// 04</span>
-          <h2 id="conhecimentos-title">Conhecimentos Técnicos</h2>
+          <h2 id="conhecimentos-title" data-i18n="skills.title">Conhecimentos Técnicos</h2>
         </div>
         <ul class="skills-list">
-          <li>Algoritmos</li>
-          <li>Lógica de Programação</li>
+          <li data-i18n="skills.s1">Algoritmos</li>
+          <li data-i18n="skills.s2">Lógica de Programação</li>
           <li>Python</li>
           <li>JavaScript</li>
           <li>HTML5</li>
           <li>CSS3</li>
-          <li>Git e GitHub</li>
+          <li data-i18n="skills.s7">Git e GitHub</li>
           <li>Full Stack</li>
+          <li>SQL</li>
           <li>VS Code</li>
+          <li>Antigravity</li>
         </ul>
       </section>
 
       <section class="panel" id="projetos" aria-labelledby="projetos-title">
         <div class="section-heading">
           <span class="section-tag">// 05</span>
-          <h2 id="projetos-title">Projetos Práticos</h2>
+          <h2 id="projetos-title" data-i18n="proj.title">Projetos Práticos</h2>
         </div>
 
         <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-tag" data-i18n="proj.t1">Aplicação</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h3 data-i18n="proj.n1">Calculadora FIES</h3>
+            <p data-i18n="proj.d1">Aplicação prática para simulação e cálculo de financiamento estudantil (FIES).</p>
+            <a class="project-link" href="https://github.com/jomosine/Calculadora-FIES" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="proj.cta">Ver no GitHub</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-tag" data-i18n="proj.t2">Aplicação</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h3 data-i18n="proj.n2">Calculadora IMC</h3>
+            <p data-i18n="proj.d2">Aplicação prática para cálculo de Índice de Massa Corporal.</p>
+            <a class="project-link" href="https://github.com/jomosine/CalculadoraIMC" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="proj.cta">Ver no GitHub</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+
           <article class="project-card">
             <div class="project-top">
               <span class="project-tag">Web</span>
@@ -238,44 +330,88 @@
               </svg>
             </div>
             <h3>Site Big Bang Theory</h3>
-            <p>Projeto prático de desenvolvimento web publicado no GitHub.</p>
+            <p data-i18n="proj.d3">Projeto prático de desenvolvimento web publicado no GitHub.</p>
             <a class="project-link" href="https://github.com/jomosine/sitebigbangtheory" target="_blank" rel="noopener noreferrer">
-              <span>Ver no GitHub</span>
+              <span data-i18n="proj.cta">Ver no GitHub</span>
               <span aria-hidden="true">↗</span>
             </a>
           </article>
 
           <article class="project-card">
             <div class="project-top">
-              <span class="project-tag">Portfólio</span>
+              <span class="project-tag" data-i18n="proj.t4">Portfólio</span>
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="16 18 22 12 16 6"></polyline>
                 <polyline points="8 6 2 12 8 18"></polyline>
               </svg>
             </div>
-            <h3>Portfólio</h3>
-            <p>Repositório deste portfólio web pessoal com HTML5 e CSS3.</p>
-            <a class="project-link" href="https://github.com/jomosine/Portifolio" target="_blank" rel="noopener noreferrer">
-              <span>Ver no GitHub</span>
+            <h3 data-i18n="proj.n4">Meu Portfólio</h3>
+            <p data-i18n="proj.d4">Repositório deste portfólio web pessoal com HTML5, CSS3 e JavaScript.</p>
+            <a class="project-link" href="https://github.com/jomosine/Meu_Portifolio" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="proj.cta">Ver no GitHub</span>
               <span aria-hidden="true">↗</span>
             </a>
           </article>
+        </div>
+      </section>
 
-          <article class="project-card">
-            <div class="project-top">
-              <span class="project-tag">Aplicação</span>
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="16 18 22 12 16 6"></polyline>
-                <polyline points="8 6 2 12 8 18"></polyline>
-              </svg>
+      <section class="panel" id="contato" aria-labelledby="contato-title">
+        <div class="section-heading">
+          <span class="section-tag">// 06</span>
+          <h2 id="contato-title" data-i18n="contact.title">Contato</h2>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info">
+            <h3 data-i18n="contact.subtitle">Vamos conversar?</h3>
+            <p class="contact-desc" data-i18n="contact.desc">
+              Estou aberto a oportunidades de estágio, vagas júnior e projetos em Desenvolvimento Web e Análise de Dados. Envie uma mensagem pelo formulário ou fale comigo diretamente pelo WhatsApp.
+            </p>
+            <div class="contact-quick-links">
+              <a class="whatsapp-cta js-whatsapp-link" href="https://wa.me/5585985221780?text=Ol%C3%A1%2C%20Jos%C3%A9%20Mota!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                  <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .15 5.34.15 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.85 11.85 0 0 0 5.73 1.46h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.46-8.41zM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.45-4.44 9.89-9.88 9.89zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.48-1.75-1.65-2.04-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"></path>
+                </svg>
+                <span data-i18n="contact.whatsappDirect">Conversar no WhatsApp</span>
+              </a>
+
+              <button id="copy-email-btn" class="copy-email-btn" type="button">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span data-i18n="contact.copyEmail">Copiar e-mail</span>
+              </button>
             </div>
-            <h3>Calculadora IMC</h3>
-            <p>Aplicação prática para cálculo de Índice de Massa Corporal.</p>
-            <a class="project-link" href="https://github.com/jomosine/CalculadoraIMC" target="_blank" rel="noopener noreferrer">
-              <span>Ver no GitHub</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          </article>
+          </div>
+
+          <form id="contact-form" class="contact-form" novalidate>
+            <div class="form-row">
+              <label for="sender-name" data-i18n="contact.nameLabel">Nome</label>
+              <input id="sender-name" name="name" type="text" required placeholder="Seu nome" data-i18n-placeholder="contact.namePlaceholder">
+            </div>
+
+            <div class="form-row">
+              <label for="sender-email" data-i18n="contact.emailLabel">E-mail</label>
+              <input id="sender-email" name="email" type="email" required placeholder="seu@email.com" data-i18n-placeholder="contact.emailPlaceholder">
+            </div>
+
+            <div class="form-row">
+              <label for="sender-subject" data-i18n="contact.subjectLabel">Assunto</label>
+              <input id="sender-subject" name="subject" type="text" required placeholder="Ex.: Oportunidade de estágio / vaga júnior" data-i18n-placeholder="contact.subjectPlaceholder">
+            </div>
+
+            <div class="form-row">
+              <label for="sender-message" data-i18n="contact.messageLabel">Mensagem</label>
+              <textarea id="sender-message" name="message" rows="4" required placeholder="Escreva sua mensagem..." data-i18n-placeholder="contact.messagePlaceholder"></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-submit btn-submit--whatsapp" data-channel="whatsapp" data-i18n="contact.sendWhatsapp">Enviar via WhatsApp</button>
+              <button type="submit" class="btn-submit btn-submit--email" data-channel="email" data-i18n="contact.sendEmail">Enviar por E-mail</button>
+            </div>
+            <p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
+          </form>
         </div>
       </section>
     </main>
@@ -285,22 +421,23 @@
         <section aria-labelledby="soft-skills">
           <h2 id="soft-skills">Soft Skills</h2>
           <ul class="soft-skills-list">
-            <li>Raciocínio lógico</li>
-            <li>Comunicação objetiva</li>
-            <li>Aprendizado contínuo</li>
-            <li>Adaptabilidade</li>
-            <li>Organização</li>
-            <li>Ética profissional</li>
-            <li>Confiabilidade</li>
+            <li data-i18n="soft.s1">Raciocínio lógico</li>
+            <li data-i18n="soft.s2">Comunicação objetiva</li>
+            <li data-i18n="soft.s3">Aprendizado contínuo</li>
+            <li data-i18n="soft.s4">Adaptabilidade</li>
+            <li data-i18n="soft.s5">Organização</li>
+            <li data-i18n="soft.s6">Ética profissional</li>
+            <li data-i18n="soft.s7">Confiabilidade</li>
+            <li data-i18n="soft.s8">Resiliência</li>
           </ul>
         </section>
 
         <section aria-labelledby="info-adicionais">
-          <h2 id="info-adicionais">Informações Adicionais</h2>
+          <h2 id="info-adicionais" data-i18n="info.title">Informações Adicionais</h2>
           <ul class="info-list">
-            <li>Disponibilidade para estágio ou vaga júnior.</li>
-            <li>Interesse em desenvolvimento web e análise de dados.</li>
-            <li>Em constante atualização na área de tecnologia.</li>
+            <li data-i18n="info.i1">Disponibilidade para estágio ou vaga júnior.</li>
+            <li data-i18n="info.i2">Interesse em desenvolvimento web e análise de dados.</li>
+            <li data-i18n="info.i3">Em constante atualização na área de tecnologia.</li>
           </ul>
         </section>
       </div>
@@ -309,6 +446,12 @@
       </div>
     </footer>
   </div>
+
+  <a class="whatsapp-fab js-whatsapp-link" href="https://wa.me/5585985221780?text=Ol%C3%A1%2C%20Jos%C3%A9%20Mota!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener noreferrer" aria-label="Conversar no WhatsApp" data-i18n-aria="contact.whatsappDirect" title="WhatsApp">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .15 5.34.15 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.85 11.85 0 0 0 5.73 1.46h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.46-8.41zM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.45-4.44 9.89-9.88 9.89zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.48-1.75-1.65-2.04-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"></path>
+    </svg>
+  </a>
 </body>
 
 </html>

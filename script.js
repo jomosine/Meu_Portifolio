@@ -75,6 +75,18 @@
       'proj.n4': 'Meu Portfólio',
       'proj.d4': 'Repositório deste portfólio web pessoal com HTML5, CSS3 e JavaScript.',
       'proj.cta': 'Ver no GitHub',
+      'proj.preview': 'Ver detalhes',
+      'proj.details': 'Ver detalhes',
+      'proj.tagResponsive': 'Responsivo',
+      'proj.openFies': 'Ver detalhes de Calculadora FIES',
+      'proj.openImc': 'Ver detalhes de Calculadora IMC',
+      'proj.openTbbt': 'Ver detalhes de Site Big Bang Theory',
+      'proj.openPortfolio': 'Ver detalhes de Meu Portfólio',
+      'modal.closeAria': 'Fechar detalhes do projeto',
+      'modal.featuresTitle': 'Principais funcionalidades',
+      'modal.stackTitle': 'Tecnologias utilizadas',
+      'modal.repoCta': 'Ver código no GitHub',
+      'modal.closeBtn': 'Fechar',
       'contact.title': 'Contato',
       'contact.subtitle': 'Vamos conversar?',
       'contact.desc':
@@ -180,6 +192,18 @@
       'proj.n4': 'My Portfolio',
       'proj.d4': 'Repository for this personal web portfolio built with HTML5, CSS3, and JavaScript.',
       'proj.cta': 'View on GitHub',
+      'proj.preview': 'View details',
+      'proj.details': 'View details',
+      'proj.tagResponsive': 'Responsive',
+      'proj.openFies': 'View details for FIES Calculator',
+      'proj.openImc': 'View details for BMI Calculator',
+      'proj.openTbbt': 'View details for Site Big Bang Theory',
+      'proj.openPortfolio': 'View details for My Portfolio',
+      'modal.closeAria': 'Close project details',
+      'modal.featuresTitle': 'Key features',
+      'modal.stackTitle': 'Technologies used',
+      'modal.repoCta': 'View code on GitHub',
+      'modal.closeBtn': 'Close',
       'contact.title': 'Contact',
       'contact.subtitle': "Let's talk?",
       'contact.desc':
@@ -217,6 +241,133 @@
     }
   };
 
+  const projectDetails = {
+    fies: {
+      image: 'assets/projects/calculadora-fies.png',
+      repo: 'https://github.com/jomosine/Calculadora-FIES',
+      stack: ['HTML5', 'CSS3', 'JavaScript', 'SVG', 'localStorage'],
+      'pt-BR': {
+        tag: 'Aplicação',
+        title: 'Calculadora Inteligente FIES',
+        alt: 'Prévia da aplicação Calculadora FIES',
+        summary:
+          'Aplicação web single-file para simulação preliminar de revisão contratual do FIES, enquadramento no Desenrola FIES, apuração de Seguro Prestamista e análise pela Lei do Superendividamento (Lei nº 14.181/2021).',
+        features: [
+          'Cálculo comparativo entre Tabela Price e Juros Simples (Método Gauss) com memória mês a mês.',
+          'Módulos dedicados para Seguro Prestamista (art. 39 e 42 do CDC) e Superendividamento.',
+          'Painel com gráficos comparativos em SVG, alternância Dark/Light e casos salvos no navegador.',
+          'Exportação de parecer técnico em PDF/impressão, planilha .csv e resumo para WhatsApp.'
+        ]
+      },
+      en: {
+        tag: 'Application',
+        title: 'Smart FIES Calculator',
+        alt: 'Preview of the FIES Calculator application',
+        summary:
+          'Single-file web application for preliminary FIES student-loan contract review simulation, Desenrola FIES eligibility, credit insurance refund calculation, and Over-indebtedness Law analysis.',
+        features: [
+          'Comparative calculation between Price Table and Simple Interest (Gauss Method) with month-by-month breakdown.',
+          'Dedicated modules for Credit Life Insurance refunds and income commitment analysis.',
+          'Dashboard with comparative SVG charts, Dark/Light mode toggle, and browser-saved cases.',
+          'Exports technical reports to PDF/print, .csv spreadsheets, and WhatsApp-ready summaries.'
+        ]
+      }
+    },
+    imc: {
+      image: 'assets/projects/calculadora-imc.png',
+      repo: 'https://github.com/jomosine/CalculadoraIMC',
+      stack: ['HTML5', 'Tailwind CSS', 'JavaScript ES Modules', 'Python'],
+      'pt-BR': {
+        tag: 'Aplicação',
+        title: 'Calculadora IMC',
+        alt: 'Prévia da aplicação Calculadora IMC',
+        summary:
+          'Aplicação web modular desenvolvida com HTML5, Tailwind CSS e módulos JavaScript (com estrutura de serviço em Python), voltada ao cálculo rápido do Índice de Massa Corporal e classificação segundo a OMS.',
+        features: [
+          'Aceita altura informada em metros ou centímetros com validação de formulário.',
+          'Exibe a classificação do IMC (de Abaixo do peso até Obesidade Grau III) e descrição de risco.',
+          'Tabela de referência interativa integrada diretamente abaixo do resultado.',
+          'Arquitetura modular separando configuração, serviço de cálculo e interface.'
+        ]
+      },
+      en: {
+        tag: 'Application',
+        title: 'BMI Calculator',
+        alt: 'Preview of the BMI Calculator application',
+        summary:
+          'Modular web application built with HTML5, Tailwind CSS, and JavaScript ES Modules (alongside a Python service structure) for Body Mass Index calculation and WHO risk classification.',
+        features: [
+          'Accepts height input in meters or centimeters with input validation.',
+          'Displays BMI classification (Underweight through Obesity Class III) and health risk notes.',
+          'Integrated WHO reference table right below the calculation results.',
+          'Clean modular architecture separating configuration, calculation service, and UI.'
+        ]
+      }
+    },
+    tbbt: {
+      image: 'assets/projects/site-bigbang.png',
+      repo: 'https://github.com/jomosine/sitebigbangtheory',
+      stack: ['HTML5', 'CSS3', 'Reset CSS', 'Google Fonts'],
+      'pt-BR': {
+        tag: 'Web',
+        title: 'Site Big Bang Theory',
+        alt: 'Prévia do projeto Site Big Bang Theory',
+        summary:
+          'Projeto prático de desenvolvimento front-end desenvolvido durante a formação na Infinity School, apresentando página temática responsiva sobre a série The Big Bang Theory.',
+        features: [
+          'Cabeçalho com logotipo e navegação por âncoras (Home, Photos e About).',
+          'Banner principal com cartão de destaque e chamada para ação.',
+          'Galeria dedicada aos oito personagens principais da série.',
+          'Estilização personalizada com CSS3, tipografia Inter/Space Grotesk e reset de estilos.'
+        ]
+      },
+      en: {
+        tag: 'Web',
+        title: 'Site Big Bang Theory',
+        alt: 'Preview of the Site Big Bang Theory project',
+        summary:
+          'Practical front-end web development project created during training at Infinity School, featuring a responsive thematic site about The Big Bang Theory.',
+        features: [
+          'Header with custom logo and anchor navigation (Home, Photos, and About).',
+          'Hero banner with highlight card and call-to-action button.',
+          'Dedicated character gallery showcasing eight main cast members.',
+          'Custom CSS3 styling with Inter/Space Grotesk typography and CSS reset.'
+        ]
+      }
+    },
+    portfolio: {
+      image: 'assets/projects/meu-portifolio.png',
+      repo: 'https://github.com/jomosine/Meu_Portifolio',
+      stack: ['HTML5', 'CSS3', 'JavaScript', 'localStorage', 'Print CSS'],
+      'pt-BR': {
+        tag: 'Portfólio',
+        title: 'Meu Portfólio',
+        alt: 'Prévia do projeto Meu Portfólio',
+        summary:
+          'Portfólio web pessoal e currículo interativo em estilo dark-tech esmeralda, desenvolvido sem frameworks pesados para garantir carregamento rápido, acessibilidade e facilidade de manutenção.',
+        features: [
+          'Alternância de tema Dark/Light e tradução completa PT-BR / EN salvas no navegador.',
+          'Seção de Experiência Profissional organizada em abas acessíveis.',
+          'Seção de Contato com validação de formulário e envio direto via WhatsApp ou E-mail.',
+          'Regras dedicadas em @media print para gerar versão limpa em PDF.'
+        ]
+      },
+      en: {
+        tag: 'Portfolio',
+        title: 'My Portfolio',
+        alt: 'Preview of the My Portfolio project',
+        summary:
+          'Personal web portfolio and interactive resume in a dark-tech emerald aesthetic, built with vanilla HTML5, CSS3, and JavaScript for fast loading, accessibility, and maintainability.',
+        features: [
+          'Dark/Light theme switcher and full PT-BR / EN translation persisted in localStorage.',
+          'Professional Experience section organized into accessible tabs.',
+          'Contact section with form validation and direct WhatsApp or Email dispatch.',
+          'Dedicated @media print stylesheet for clean PDF export.'
+        ]
+      }
+    }
+  };
+
   let currentLang = document.documentElement.getAttribute('lang') === 'en' ? 'en' : 'pt-BR';
   let currentTheme = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
 
@@ -226,6 +377,18 @@
   const copyEmailBtn = document.getElementById('copy-email-btn');
   const contactForm = document.getElementById('contact-form');
   const formFeedback = document.getElementById('form-feedback');
+  const projectModal = document.getElementById('project-modal');
+  const modalImage = document.getElementById('modal-image');
+  const modalTag = document.getElementById('modal-tag');
+  const modalTitle = document.getElementById('modal-title');
+  const modalSummary = document.getElementById('modal-summary');
+  const modalFeatures = document.getElementById('modal-features');
+  const modalStack = document.getElementById('modal-stack');
+  const modalRepoLink = document.getElementById('modal-repo-link');
+  const modalCloseBtn = document.getElementById('modal-close');
+  const modalCloseFooterBtn = document.getElementById('modal-close-footer');
+  let activeProjectId = null;
+  let lastFocusedTrigger = null;
 
   function t(key) {
     return (translations[currentLang] && translations[currentLang][key]) || translations['pt-BR'][key] || key;
@@ -244,6 +407,11 @@
       const label = isLight ? t('controls.themeToDark') : t('controls.themeToLight');
       themeToggleBtn.setAttribute('aria-label', label);
       themeToggleBtn.setAttribute('title', label);
+    }
+
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.setAttribute('content', currentTheme === 'light' ? '#f3f7f5' : '#070c0a');
     }
   }
 
@@ -342,6 +510,74 @@
       window.print();
     });
   }
+
+  function renderProjectModal(projectId) {
+    const project = projectDetails[projectId];
+    if (!project || !projectModal) return;
+    const copy = project[currentLang] || project['pt-BR'];
+
+    modalImage.src = project.image;
+    modalImage.alt = copy.alt;
+    modalTag.textContent = copy.tag;
+    modalTitle.textContent = copy.title;
+    modalSummary.textContent = copy.summary;
+    modalRepoLink.href = project.repo;
+
+    modalFeatures.replaceChildren();
+    copy.features.forEach((item) => {
+      const li = document.createElement('li');
+      li.textContent = item;
+      modalFeatures.appendChild(li);
+    });
+
+    modalStack.replaceChildren();
+    project.stack.forEach((tech) => {
+      const li = document.createElement('li');
+      li.textContent = tech;
+      modalStack.appendChild(li);
+    });
+  }
+
+  function openProjectModal(projectId, triggerEl) {
+    if (!projectDetails[projectId] || !projectModal) return;
+    activeProjectId = projectId;
+    lastFocusedTrigger = triggerEl || document.activeElement;
+    renderProjectModal(projectId);
+    projectModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    if (modalCloseBtn) modalCloseBtn.focus();
+  }
+
+  function closeProjectModal() {
+    if (!projectModal || projectModal.hidden) return;
+    projectModal.hidden = true;
+    document.body.style.overflow = '';
+    activeProjectId = null;
+    if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
+      lastFocusedTrigger.focus();
+    }
+  }
+
+  document.querySelectorAll('[data-project-id]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      openProjectModal(trigger.dataset.projectId, trigger);
+    });
+  });
+
+  if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeProjectModal);
+  if (modalCloseFooterBtn) modalCloseFooterBtn.addEventListener('click', closeProjectModal);
+
+  if (projectModal) {
+    projectModal.addEventListener('click', (event) => {
+      if (event.target === projectModal) closeProjectModal();
+    });
+  }
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && projectModal && !projectModal.hidden) {
+      closeProjectModal();
+    }
+  });
 
   if (copyEmailBtn) {
     copyEmailBtn.addEventListener('click', async () => {

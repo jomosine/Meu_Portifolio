@@ -651,7 +651,8 @@ main{
   background: var(--surface-elevated);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 1.2rem;
+  padding: 0;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
@@ -663,12 +664,68 @@ main{
   box-shadow: var(--shadow-md);
 }
 
+.project-thumb-btn{
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.project-thumb{
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.35s ease;
+}
+
+.project-thumb-btn:hover .project-thumb{
+  transform: scale(1.04);
+}
+
+.project-thumb-overlay{
+  position: absolute;
+  right: 0.65rem;
+  bottom: 0.65rem;
+  padding: 0.26rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(7, 12, 10, 0.84);
+  border: 1px solid var(--border-strong);
+  color: #34d399;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.project-thumb-btn:hover .project-thumb-overlay,
+.project-thumb-btn:focus-visible .project-thumb-overlay{
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.project-body{
+  padding: 1.15rem 1.2rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
 .project-top{
   display: flex;
   align-items: center;
   justify-content: space-between;
   color: var(--emerald-bright);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.65rem;
 }
 
 .project-tag{
@@ -682,24 +739,73 @@ main{
 }
 
 .project-card h3{
-  margin: 0 0 0.45rem;
+  margin: 0 0 0.4rem;
   font-size: 1.02rem;
   font-weight: 600;
   color: var(--text);
 }
 
 .project-card p{
-  margin: 0 0 1.1rem;
+  margin: 0 0 0.9rem;
   font-size: 0.88rem;
   color: var(--text-muted);
   flex: 1;
+}
+
+.project-tech-tags{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 0 0 0.95rem;
+  padding: 0;
+}
+
+.project-tech-tags li{
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0.16rem 0.5rem;
+  border-radius: 6px;
+}
+
+.project-actions{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--divider);
+}
+
+.project-details-btn{
+  border: 1px solid var(--border-strong);
+  background: rgba(16, 185, 129, 0.12);
+  color: var(--emerald-bright);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.38rem 0.75rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.project-details-btn:hover{
+  background: rgba(16, 185, 129, 0.22);
+  border-color: var(--emerald-bright);
+  transform: translateY(-1px);
 }
 
 .project-link{
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   font-weight: 600;
   color: var(--emerald-bright);
   text-decoration: none;
@@ -709,6 +815,135 @@ main{
 .project-link:hover{
   gap: 0.55rem;
   text-decoration: underline;
+}
+
+/* Project Details Modal */
+.modal-backdrop[hidden]{
+  display: none;
+}
+
+.modal-backdrop{
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(4, 8, 7, 0.8);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.modal-dialog{
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}
+
+.modal-close{
+  position: sticky;
+  top: 0.75rem;
+  float: right;
+  margin: 0.75rem 0.75rem -2.75rem 0;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: rgba(7, 12, 10, 0.88);
+  color: #f1f5f9;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.modal-close:hover{
+  background: var(--emerald);
+  color: #ffffff;
+  transform: scale(1.05);
+}
+
+.modal-media{
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.modal-media img{
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.modal-content{
+  padding: 1.5rem;
+}
+
+.modal-content h2{
+  margin: 0.6rem 0 0.5rem;
+  font-size: 1.35rem;
+  color: var(--text);
+}
+
+.modal-summary{
+  margin: 0 0 1.2rem;
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+}
+
+.modal-section{
+  margin-bottom: 1.15rem;
+}
+
+.modal-section h3{
+  margin: 0 0 0.55rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--emerald-bright);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-family: var(--font-mono);
+}
+
+.modal-features-list{
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 0.91rem;
+  color: var(--text-secondary);
+}
+
+.modal-features-list li + li{
+  margin-top: 0.38rem;
+}
+
+.modal-features-list li::marker{
+  color: var(--emerald-bright);
+}
+
+.modal-footer{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--divider);
+}
+
+.modal-footer .whatsapp-cta{
+  flex: 1;
+  min-width: 200px;
 }
 
 /* Contact Section */
@@ -1033,6 +1268,9 @@ main{
   .topbar,
   .status-badge,
   .exp-tabs,
+  .project-thumb-btn,
+  .project-details-btn,
+  .modal-backdrop,
   .whatsapp-fab,
   #contato{
     display: none !important;

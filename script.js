@@ -70,17 +70,17 @@
       'proj.t2': 'Aplicação',
       'proj.n2': 'Calculadora IMC',
       'proj.d2': 'Aplicação prática para cálculo de Índice de Massa Corporal.',
-      'proj.d3': 'Projeto prático de desenvolvimento web publicado no GitHub.',
+      'proj.n3': 'Rota Fácil',
+      'proj.d3': 'Sistema full stack de roteirização e otimização de entregas com OpenStreetMap, OSRM, ViaCEP e SQLite.',
       'proj.t4': 'Portfólio',
       'proj.n4': 'Meu Portfólio',
       'proj.d4': 'Repositório deste portfólio web pessoal com HTML5, CSS3 e JavaScript.',
       'proj.cta': 'Ver no GitHub',
       'proj.preview': 'Ver detalhes',
       'proj.details': 'Ver detalhes',
-      'proj.tagResponsive': 'Responsivo',
       'proj.openFies': 'Ver detalhes de Calculadora FIES',
       'proj.openImc': 'Ver detalhes de Calculadora IMC',
-      'proj.openTbbt': 'Ver detalhes de Site Big Bang Theory',
+      'proj.openRotaFacil': 'Ver detalhes de Rota Fácil',
       'proj.openPortfolio': 'Ver detalhes de Meu Portfólio',
       'modal.closeAria': 'Fechar detalhes do projeto',
       'modal.featuresTitle': 'Principais funcionalidades',
@@ -187,17 +187,17 @@
       'proj.t2': 'App',
       'proj.n2': 'BMI Calculator',
       'proj.d2': 'Practical application for calculating Body Mass Index.',
-      'proj.d3': 'Practical web development project published on GitHub.',
+      'proj.n3': 'Rota Fácil',
+      'proj.d3': 'Full stack delivery routing and optimization system with OpenStreetMap, OSRM, ViaCEP, and SQLite.',
       'proj.t4': 'Portfolio',
       'proj.n4': 'My Portfolio',
       'proj.d4': 'Repository for this personal web portfolio built with HTML5, CSS3, and JavaScript.',
       'proj.cta': 'View on GitHub',
       'proj.preview': 'View details',
       'proj.details': 'View details',
-      'proj.tagResponsive': 'Responsive',
       'proj.openFies': 'View details for FIES Calculator',
       'proj.openImc': 'View details for BMI Calculator',
-      'proj.openTbbt': 'View details for Site Big Bang Theory',
+      'proj.openRotaFacil': 'View details for Rota Fácil',
       'proj.openPortfolio': 'View details for My Portfolio',
       'modal.closeAria': 'Close project details',
       'modal.featuresTitle': 'Key features',
@@ -304,34 +304,34 @@
         ]
       }
     },
-    tbbt: {
-      image: 'assets/projects/site-bigbang.png',
-      repo: 'https://github.com/jomosine/sitebigbangtheory',
-      stack: ['HTML5', 'CSS3', 'Reset CSS', 'Google Fonts'],
+    rotafacil: {
+      image: 'assets/projects/rota-facil.png',
+      repo: 'https://github.com/jomosine/rota-facil',
+      stack: ['React 19', 'TypeScript', 'Tailwind CSS', 'Leaflet', 'Node.js', 'Express', 'SQLite', 'OSRM'],
       'pt-BR': {
-        tag: 'Web',
-        title: 'Site Big Bang Theory',
-        alt: 'Prévia do projeto Site Big Bang Theory',
+        tag: 'Full Stack',
+        title: 'Mota Neto Sistemas Inteligentes — Rota Fácil',
+        alt: 'Prévia da aplicação Rota Fácil',
         summary:
-          'Projeto prático de desenvolvimento front-end desenvolvido durante a formação na Infinity School, apresentando página temática responsiva sobre a série The Big Bang Theory.',
+          'Aplicação web full stack para cadastro de clientes e depósitos, importação de planilhas, gestão de motoristas e traçado/otimização automática de rotas de entrega com OpenStreetMap, OSRM, Nominatim e ViaCEP.',
         features: [
-          'Cabeçalho com logotipo e navegação por âncoras (Home, Photos e About).',
-          'Banner principal com cartão de destaque e chamada para ação.',
-          'Galeria dedicada aos oito personagens principais da série.',
-          'Estilização personalizada com CSS3, tipografia Inter/Space Grotesk e reset de estilos.'
+          'Cadastro de endereços com busca automática por CEP (ViaCEP), geocodificação (Nominatim) e ajuste manual do pino no mapa Leaflet.',
+          'Importação em lote de planilhas .csv, .xlsx e .xls com pré-visualização antes de salvar.',
+          'Otimização da sequência de entregas (Nearest Neighbor + 2-Opt sobre matriz OSRM) e divisão geográfica entre motoristas.',
+          'Links diretos para Google Maps, Waze e WhatsApp, além de controle de status das paradas e persistência em SQLite.'
         ]
       },
       en: {
-        tag: 'Web',
-        title: 'Site Big Bang Theory',
-        alt: 'Preview of the Site Big Bang Theory project',
+        tag: 'Full Stack',
+        title: 'Mota Neto Sistemas Inteligentes — Rota Fácil',
+        alt: 'Preview of the Rota Fácil application',
         summary:
-          'Practical front-end web development project created during training at Infinity School, featuring a responsive thematic site about The Big Bang Theory.',
+          'Full stack web application for customer and depot management, spreadsheet import, driver assignment, and automatic delivery route optimization using OpenStreetMap, OSRM, Nominatim, and ViaCEP.',
         features: [
-          'Header with custom logo and anchor navigation (Home, Photos, and About).',
-          'Hero banner with highlight card and call-to-action button.',
-          'Dedicated character gallery showcasing eight main cast members.',
-          'Custom CSS3 styling with Inter/Space Grotesk typography and CSS reset.'
+          'Address registration with postal code lookup (ViaCEP), geocoding (Nominatim), and manual Leaflet map pin adjustment.',
+          'Batch import for .csv, .xlsx, and .xls spreadsheets with preview before saving.',
+          'Route sequence optimization (Nearest Neighbor + 2-Opt over OSRM time matrices) and geographic split across drivers.',
+          'Direct links for Google Maps, Waze, and WhatsApp plus stop status tracking persisted in SQLite.'
         ]
       }
     },

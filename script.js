@@ -75,13 +75,20 @@
       'proj.t4': 'Portfólio',
       'proj.n4': 'Meu Portfólio',
       'proj.d4': 'Repositório deste portfólio web pessoal com HTML5, CSS3 e JavaScript.',
+      'proj.t5': 'Aplicação',
+      'proj.n5': 'Signos',
+      'proj.d5': 'Aplicação interativa para consultar o signo solar pela data de nascimento, com constelações em SVG e Canvas cósmico.',
+      'proj.d6': 'Projeto prático de desenvolvimento front-end publicado no GitHub.',
       'proj.cta': 'Ver no GitHub',
       'proj.preview': 'Ver detalhes',
       'proj.details': 'Ver detalhes',
+      'proj.tagResponsive': 'Responsivo',
       'proj.openFies': 'Ver detalhes de Calculadora FIES',
       'proj.openImc': 'Ver detalhes de Calculadora IMC',
       'proj.openRotaFacil': 'Ver detalhes de Rota Fácil',
       'proj.openPortfolio': 'Ver detalhes de Meu Portfólio',
+      'proj.openSignos': 'Ver detalhes de Signos',
+      'proj.openTbbt': 'Ver detalhes de Site Big Bang Theory',
       'modal.closeAria': 'Fechar detalhes do projeto',
       'modal.featuresTitle': 'Principais funcionalidades',
       'modal.stackTitle': 'Tecnologias utilizadas',
@@ -192,13 +199,20 @@
       'proj.t4': 'Portfolio',
       'proj.n4': 'My Portfolio',
       'proj.d4': 'Repository for this personal web portfolio built with HTML5, CSS3, and JavaScript.',
+      'proj.t5': 'App',
+      'proj.n5': 'Zodiac Signs',
+      'proj.d5': 'Interactive app to determine your sun sign by birth date, featuring SVG constellations and a cosmic Canvas.',
+      'proj.d6': 'Practical front-end web development project published on GitHub.',
       'proj.cta': 'View on GitHub',
       'proj.preview': 'View details',
       'proj.details': 'View details',
+      'proj.tagResponsive': 'Responsive',
       'proj.openFies': 'View details for FIES Calculator',
       'proj.openImc': 'View details for BMI Calculator',
       'proj.openRotaFacil': 'View details for Rota Fácil',
       'proj.openPortfolio': 'View details for My Portfolio',
+      'proj.openSignos': 'View details for Zodiac Signs',
+      'proj.openTbbt': 'View details for Site Big Bang Theory',
       'modal.closeAria': 'Close project details',
       'modal.featuresTitle': 'Key features',
       'modal.stackTitle': 'Technologies used',
@@ -363,6 +377,68 @@
           'Professional Experience section organized into accessible tabs.',
           'Contact section with form validation and direct WhatsApp or Email dispatch.',
           'Dedicated @media print stylesheet for clean PDF export.'
+        ]
+      }
+    },
+    signos: {
+      image: 'assets/projects/signos.png',
+      repo: 'https://github.com/jomosine/signos',
+      stack: ['HTML5', 'CSS3', 'JavaScript', 'Canvas API', 'SVG', 'Node.js Tests'],
+      'pt-BR': {
+        tag: 'Aplicação',
+        title: 'Signos — Mota Neto Sistemas Inteligentes',
+        alt: 'Prévia da aplicação Signos',
+        summary:
+          'Aplicação web interativa para determinar o signo solar a partir da data de nascimento, com tema visual dinâmico por elemento, constelações em SVG, campo estelar em Canvas e testes unitários em Node.js.',
+        features: [
+          'Consulta por data de nascimento com elemento, planeta regente, modalidade, afinidades e traços marcantes.',
+          'Tema dinâmico que adapta automaticamente a paleta para Fogo, Terra, Ar ou Água.',
+          'Fundo cósmico em Canvas com parallax, anéis orbitais animados e constelação em SVG do signo selecionado.',
+          'Resumo de idade e contagem para o próximo aniversário, aviso de cúspide, explorador dos 12 signos e testes unitários.'
+        ]
+      },
+      en: {
+        tag: 'Application',
+        title: 'Zodiac Signs — Mota Neto Sistemas Inteligentes',
+        alt: 'Preview of the Zodiac Signs application',
+        summary:
+          'Interactive web application that determines your sun sign from your birth date, featuring element-driven dynamic themes, SVG constellations, a Canvas starfield, and Node.js unit tests.',
+        features: [
+          'Birth date lookup displaying element, ruling planet, modality, affinities, and key traits.',
+          'Dynamic color theme adapting automatically to Fire, Earth, Air, or Water elements.',
+          'Parallax Canvas starfield, animated orbital rings, and custom SVG constellation for the selected sign.',
+          'Age and next-birthday countdown summary, cusp transition notice, 12-sign explorer, and unit tests.'
+        ]
+      }
+    },
+    tbbt: {
+      image: 'assets/projects/site-bigbang.png',
+      repo: 'https://github.com/jomosine/sitebigbangtheory',
+      stack: ['HTML5', 'CSS3', 'Reset CSS', 'Google Fonts'],
+      'pt-BR': {
+        tag: 'Web',
+        title: 'Site Big Bang Theory',
+        alt: 'Prévia do projeto Site Big Bang Theory',
+        summary:
+          'Projeto prático de desenvolvimento front-end desenvolvido durante a formação na Infinity School, apresentando página temática responsiva sobre a série The Big Bang Theory.',
+        features: [
+          'Cabeçalho com logotipo e navegação por âncoras (Home, Photos e About).',
+          'Banner principal com cartão de destaque e chamada para ação.',
+          'Galeria dedicada aos oito personagens principais da série.',
+          'Estilização personalizada com CSS3, tipografia Inter/Space Grotesk e reset de estilos.'
+        ]
+      },
+      en: {
+        tag: 'Web',
+        title: 'Site Big Bang Theory',
+        alt: 'Preview of the Site Big Bang Theory project',
+        summary:
+          'Practical front-end web development project created during training at Infinity School, featuring a responsive thematic site about The Big Bang Theory.',
+        features: [
+          'Header with custom logo and anchor navigation (Home, Photos, and About).',
+          'Hero banner with highlight card and call-to-action button.',
+          'Dedicated character gallery showcasing eight main cast members.',
+          'Custom CSS3 styling with Inter/Space Grotesk typography and CSS reset.'
         ]
       }
     }

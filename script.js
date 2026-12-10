@@ -78,17 +78,18 @@
       'proj.t5': 'Aplicação',
       'proj.n5': 'Signos',
       'proj.d5': 'Aplicação interativa para consultar o signo solar pela data de nascimento, com constelações em SVG e Canvas cósmico.',
-      'proj.d6': 'Projeto prático de desenvolvimento front-end publicado no GitHub.',
+      'proj.t6': 'Dados',
+      'proj.n6': 'Raio-X do Mercado de Dados',
+      'proj.d6': 'Análise exploratória de 22.686 respostas da pesquisa State of Data Brazil (2019–2025/26) em Python.',
       'proj.cta': 'Ver no GitHub',
       'proj.preview': 'Ver detalhes',
       'proj.details': 'Ver detalhes',
-      'proj.tagResponsive': 'Responsivo',
       'proj.openFies': 'Ver detalhes de Calculadora FIES',
       'proj.openImc': 'Ver detalhes de Calculadora IMC',
       'proj.openRotaFacil': 'Ver detalhes de Rota Fácil',
       'proj.openPortfolio': 'Ver detalhes de Meu Portfólio',
       'proj.openSignos': 'Ver detalhes de Signos',
-      'proj.openTbbt': 'Ver detalhes de Site Big Bang Theory',
+      'proj.openRaiox': 'Ver detalhes de Raio-X do Mercado de Dados',
       'modal.closeAria': 'Fechar detalhes do projeto',
       'modal.featuresTitle': 'Principais funcionalidades',
       'modal.stackTitle': 'Tecnologias utilizadas',
@@ -202,17 +203,18 @@
       'proj.t5': 'App',
       'proj.n5': 'Zodiac Signs',
       'proj.d5': 'Interactive app to determine your sun sign by birth date, featuring SVG constellations and a cosmic Canvas.',
-      'proj.d6': 'Practical front-end web development project published on GitHub.',
+      'proj.t6': 'Data',
+      'proj.n6': 'Brazil Data Market X-Ray',
+      'proj.d6': 'Exploratory analysis of 22,686 responses from the State of Data Brazil survey (2019–2025/26) in Python.',
       'proj.cta': 'View on GitHub',
       'proj.preview': 'View details',
       'proj.details': 'View details',
-      'proj.tagResponsive': 'Responsive',
       'proj.openFies': 'View details for FIES Calculator',
       'proj.openImc': 'View details for BMI Calculator',
       'proj.openRotaFacil': 'View details for Rota Fácil',
       'proj.openPortfolio': 'View details for My Portfolio',
       'proj.openSignos': 'View details for Zodiac Signs',
-      'proj.openTbbt': 'View details for Site Big Bang Theory',
+      'proj.openRaiox': 'View details for Brazil Data Market X-Ray',
       'modal.closeAria': 'Close project details',
       'modal.featuresTitle': 'Key features',
       'modal.stackTitle': 'Technologies used',
@@ -411,34 +413,34 @@
         ]
       }
     },
-    tbbt: {
-      image: 'assets/projects/site-bigbang.png',
-      repo: 'https://github.com/jomosine/sitebigbangtheory',
-      stack: ['HTML5', 'CSS3', 'Reset CSS', 'Google Fonts'],
+    raiox: {
+      image: 'assets/projects/raio-x-dados.png',
+      repo: 'https://github.com/jomosine/raio-x-mercado-dados-brasil',
+      stack: ['Python', 'Pandas', 'Matplotlib', 'Seaborn', 'Jupyter Notebook'],
       'pt-BR': {
-        tag: 'Web',
-        title: 'Site Big Bang Theory',
-        alt: 'Prévia do projeto Site Big Bang Theory',
+        tag: 'Análise de Dados',
+        title: 'Raio-X do Mercado de Dados no Brasil',
+        alt: 'Prévia da análise Raio-X do Mercado de Dados no Brasil',
         summary:
-          'Projeto prático de desenvolvimento front-end desenvolvido durante a formação na Infinity School, apresentando página temática responsiva sobre a série The Big Bang Theory.',
+          'Análise exploratória de dados sobre o mercado de trabalho de dados e IA no Brasil, construída em Python a partir de 22.686 respostas harmonizadas da pesquisa oficial State of Data Brazil (6 edições, de 2019 a 2025/26).',
         features: [
-          'Cabeçalho com logotipo e navegação por âncoras (Home, Photos e About).',
-          'Banner principal com cartão de destaque e chamada para ação.',
-          'Galeria dedicada aos oito personagens principais da série.',
-          'Estilização personalizada com CSS3, tipografia Inter/Space Grotesk e reset de estilos.'
+          'Auditoria, limpeza e engenharia de variáveis em Jupyter Notebook (separação raw vs. processed e tratamento de faixas salariais abertas).',
+          'Mapeamento de cargos, senioridade e distribuição regional entre 20.409 profissionais ativos com salário informado.',
+          'Análise de evolução salarial histórica, modelos de trabalho (remoto, híbrido e presencial) vs. preferência ideal.',
+          'Estudo da adoção de IA Generativa por senioridade e geração de 6 visualizações em alta resolução (300 dpi).'
         ]
       },
       en: {
-        tag: 'Web',
-        title: 'Site Big Bang Theory',
-        alt: 'Preview of the Site Big Bang Theory project',
+        tag: 'Data Analysis',
+        title: 'Brazil Data Market X-Ray',
+        alt: 'Preview of the Brazil Data Market X-Ray analysis',
         summary:
-          'Practical front-end web development project created during training at Infinity School, featuring a responsive thematic site about The Big Bang Theory.',
+          'Exploratory data analysis on Brazil’s data and AI job market, built in Python from 22,686 harmonized responses of the official State of Data Brazil survey (6 editions, from 2019 to 2025/26).',
         features: [
-          'Header with custom logo and anchor navigation (Home, Photos, and About).',
-          'Hero banner with highlight card and call-to-action button.',
-          'Dedicated character gallery showcasing eight main cast members.',
-          'Custom CSS3 styling with Inter/Space Grotesk typography and CSS reset.'
+          'Data auditing, cleaning, and feature engineering in Jupyter Notebook (raw vs. processed split and open-ended salary bracket handling).',
+          'Breakdown of roles, seniority levels, and regional distribution across 20,409 active professionals with reported salaries.',
+          'Historical salary progression analysis and current work models (remote, hybrid, on-site) vs. ideal preference.',
+          'Generative AI adoption study across seniority levels and 6 high-resolution (300 dpi) visualizations.'
         ]
       }
     }

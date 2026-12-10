@@ -585,7 +585,19 @@
 
   if (printBtn) {
     printBtn.addEventListener('click', () => {
+      // ATS export: force a clean, text-first, single-column resume layout.
+      document.documentElement.classList.add('ats-print');
+      expPanels.forEach((panel) => {
+        panel.hidden = panel.id === 'panel-exp-previous';
+      });
       window.print();
+    });
+
+    window.addEventListener('afterprint', () => {
+      document.documentElement.classList.remove('ats-print');
+      expPanels.forEach((panel) => {
+        panel.hidden = panel.id === 'panel-exp-previous';
+      });
     });
   }
 

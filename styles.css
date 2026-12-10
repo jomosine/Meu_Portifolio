@@ -1322,3 +1322,387 @@ main{
     border-color: #d1d5db !important;
   }
 }
+
+/* ATS-friendly resume export: text first, predictable order, no visual decoration */
+@page{
+  size: A4;
+  margin: 12mm 14mm;
+}
+
+@media print{
+  html.ats-print,
+  html.ats-print body{
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  html.ats-print{
+    font-size: 10pt;
+  }
+
+  html.ats-print body{
+    font-family: Arial, Helvetica, sans-serif;
+  }
+
+  html.ats-print .topbar,
+  html.ats-print .photo-wrap,
+  html.ats-print .status-badge,
+  html.ats-print .exp-tabs,
+  html.ats-print .project-thumb-btn,
+  html.ats-print .project-details-btn,
+  html.ats-print .project-actions,
+  html.ats-print .modal-backdrop,
+  html.ats-print .whatsapp-fab,
+  html.ats-print #contato,
+  html.ats-print .section-tag,
+  html.ats-print .action-pill svg,
+  html.ats-print .project-top svg,
+  html.ats-print .footer-bottom,
+  html.ats-print address svg{
+    display: none !important;
+  }
+
+  html.ats-print .container{
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  html.ats-print .site-header,
+  html.ats-print main,
+  html.ats-print .panel,
+  html.ats-print .timeline,
+  html.ats-print .timeline-item,
+  html.ats-print .edu-grid,
+  html.ats-print .edu-card,
+  html.ats-print .projects-grid,
+  html.ats-print .project-card,
+  html.ats-print .site-footer,
+  html.ats-print .footer-grid{
+    display: block;
+  }
+
+  html.ats-print .site-header,
+  html.ats-print .panel,
+  html.ats-print .timeline-item,
+  html.ats-print .edu-card,
+  html.ats-print .project-card,
+  html.ats-print .site-footer{
+    width: auto;
+    margin: 0;
+    padding: 8pt 0;
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 0 !important;
+    border-bottom: 1px solid #000000 !important;
+    border-radius: 0;
+    box-shadow: none !important;
+  }
+
+  html.ats-print .site-header{
+    padding-top: 0;
+  }
+
+  html.ats-print .contact h1,
+  html.ats-print .section-heading h2,
+  html.ats-print .timeline-item h3,
+  html.ats-print .edu-card h3,
+  html.ats-print .project-card h3,
+  html.ats-print .site-footer h2,
+  html.ats-print .headline,
+  html.ats-print .period,
+  html.ats-print .org,
+  html.ats-print .project-link,
+  html.ats-print p,
+  html.ats-print li,
+  html.ats-print address,
+  html.ats-print .location,
+  html.ats-print .objective-text{
+    color: #000000 !important;
+  }
+
+  html.ats-print .contact h1{
+    margin: 0 0 3pt;
+    font-size: 20pt;
+    line-height: 1.1;
+  }
+
+  html.ats-print .headline{
+    margin: 0 0 3pt;
+    font-size: 11pt;
+    font-weight: 700;
+  }
+
+  html.ats-print .location{
+    margin: 0;
+  }
+
+  html.ats-print .contact-actions{
+    display: block;
+    margin-top: 4pt;
+  }
+
+  html.ats-print .action-pill{
+    display: block;
+    width: auto;
+    margin: 1pt 0;
+    padding: 0;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none;
+  }
+
+  html.ats-print .section-heading{
+    margin: 0 0 5pt;
+  }
+
+  html.ats-print .section-heading h2,
+  html.ats-print .site-footer h2{
+    margin: 0;
+    font-size: 12pt;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  html.ats-print .objective-text,
+  html.ats-print .timeline-item p,
+  html.ats-print .edu-card p,
+  html.ats-print .project-card p{
+    margin: 3pt 0;
+  }
+
+  html.ats-print .exp-tabpanel,
+  html.ats-print .exp-tabpanel[hidden]{
+    display: block !important;
+  }
+
+  html.ats-print .exp-tabpanel + .exp-tabpanel{
+    margin-top: 4pt;
+  }
+
+  html.ats-print .entry-header{
+    display: block;
+  }
+
+  html.ats-print .title-row{
+    display: block;
+  }
+
+  html.ats-print .badge-live,
+  html.ats-print .period--muted{
+    display: inline;
+  }
+
+  html.ats-print .period{
+    display: block;
+    margin-top: 2pt;
+    font-weight: 700;
+  }
+
+  html.ats-print ul{
+    margin: 3pt 0 0;
+    padding-left: 16pt;
+  }
+
+  html.ats-print li{
+    margin: 1pt 0;
+  }
+
+  html.ats-print .skills-list,
+  html.ats-print .soft-skills-list,
+  html.ats-print .project-tech-tags,
+  html.ats-print .info-list{
+    display: block;
+    margin: 3pt 0 0;
+    padding: 0;
+  }
+
+  html.ats-print .skills-list li,
+  html.ats-print .soft-skills-list li,
+  html.ats-print .project-tech-tags li,
+  html.ats-print .info-list li{
+    display: inline;
+    margin: 0;
+    padding: 0;
+    background: transparent !important;
+    border: 0 !important;
+  }
+
+  html.ats-print .skills-list li:not(:last-child)::after,
+  html.ats-print .soft-skills-list li:not(:last-child)::after,
+  html.ats-print .project-tech-tags li:not(:last-child)::after,
+  html.ats-print .info-list li:not(:last-child)::after{
+    content: " • ";
+  }
+
+  html.ats-print .project-card,
+  html.ats-print .edu-card,
+  html.ats-print .timeline-item,
+  html.ats-print .panel,
+  html.ats-print .site-header,
+  html.ats-print .site-footer{
+    break-inside: avoid;
+  }
+
+  html.ats-print .project-card{
+    padding: 6pt 0 !important;
+  }
+
+  html.ats-print .project-card h3,
+  html.ats-print .edu-card h3,
+  html.ats-print .timeline-item h3{
+    font-size: 11pt;
+  }
+
+  html.ats-print .project-tag,
+  html.ats-print .badge-live{
+    color: #000000 !important;
+    background: transparent !important;
+    border: 0 !important;
+  }
+
+  /* Compact ATS layout: one A4 page */
+  html.ats-print{
+    font-size: 8.5pt;
+  }
+
+  html.ats-print #contato,
+  html.ats-print .site-footer,
+  html.ats-print #panel-exp-previous{
+    display: none !important;
+  }
+
+  html.ats-print #panel-exp-current,
+  html.ats-print #panel-exp-current[hidden]{
+    display: block !important;
+  }
+
+  html.ats-print .site-header,
+  html.ats-print .panel,
+  html.ats-print .timeline-item,
+  html.ats-print .edu-card,
+  html.ats-print .site-footer{
+    padding: 4pt 0;
+  }
+
+  html.ats-print .site-header{
+    padding-top: 0;
+  }
+
+  html.ats-print .contact h1{
+    margin-bottom: 2pt;
+    font-size: 17pt;
+  }
+
+  html.ats-print .headline{
+    margin-bottom: 1pt;
+    font-size: 9.5pt;
+  }
+
+  html.ats-print .contact-actions,
+  html.ats-print .location{
+    margin-top: 1pt;
+  }
+
+  html.ats-print .action-pill{
+    margin: 0;
+  }
+
+  html.ats-print .section-heading{
+    margin-bottom: 2pt;
+  }
+
+  html.ats-print .section-heading h2{
+    font-size: 10.5pt;
+  }
+
+  html.ats-print .objective-text,
+  html.ats-print p,
+  html.ats-print li{
+    margin: 1pt 0;
+    line-height: 1.18;
+  }
+
+  html.ats-print .timeline-item,
+  html.ats-print .edu-card,
+  html.ats-print .panel{
+    break-inside: auto;
+  }
+
+  html.ats-print .entry-header{
+    margin-bottom: 1pt;
+  }
+
+  html.ats-print .timeline-item h3,
+  html.ats-print .edu-card h3,
+  html.ats-print .project-card h3{
+    font-size: 9.5pt;
+  }
+
+  html.ats-print .period{
+    margin-top: 0;
+  }
+
+  html.ats-print ul{
+    margin-top: 1pt;
+  }
+
+  html.ats-print .edu-grid{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 10pt;
+  }
+
+  html.ats-print .edu-card{
+    break-inside: avoid;
+  }
+
+  html.ats-print .skills-list{
+    line-height: 1.25;
+  }
+
+  html.ats-print #projetos{
+    display: block !important;
+  }
+
+  html.ats-print .projects-grid{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 10pt;
+  }
+
+  html.ats-print .project-card{
+    padding: 3pt 0 !important;
+  }
+
+  html.ats-print .project-card p{
+    margin: 1pt 0;
+    line-height: 1.15;
+  }
+
+  html.ats-print .project-card h3,
+  html.ats-print .project-card .project-tag,
+  html.ats-print .project-card p,
+  html.ats-print .project-card .project-tech-tags{
+    break-inside: avoid;
+  }
+
+  html.ats-print .project-card:not([data-ats-project]){
+    display: none !important;
+  }
+
+  html.ats-print .project-card[data-ats-project] .project-actions{
+    display: block;
+  }
+
+  html.ats-print .project-card[data-ats-project] .project-details-btn{
+    display: none !important;
+  }
+
+  html.ats-print .project-card[data-ats-project] .project-link{
+    display: inline;
+    color: #000000 !important;
+    font-weight: 700;
+  }
+}

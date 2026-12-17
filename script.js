@@ -22,6 +22,15 @@
       'hero.aria': 'Informações pessoais',
       'hero.status': 'Disponível para estágio ou vaga júnior',
       'hero.headline': 'Análise e Desenvolvimento de Sistemas • Full Stack • Análise de Dados',
+      'kpi.aria': 'Indicadores em destaque',
+      'kpi.l1': 'Registros Analisados',
+      'kpi.s1': 'Pesquisa State of Data Brazil',
+      'kpi.l2': 'Projetos no GitHub',
+      'kpi.s2': 'Dados, Full Stack e Web',
+      'kpi.l3': 'Stack Analítica',
+      'kpi.s3': 'Manipulação, EDA e visualização',
+      'kpi.l4': 'Formação Técnica',
+      'kpi.s4': 'Sistemas & Data Science',
       'objective.title': 'Objetivo',
       'objective.body':
         'Estudante de <strong>Análise e Desenvolvimento de Sistemas</strong> e <strong>Desenvolvedor Full Stack</strong>. Busco oportunidade como <strong>Estagiário ou Desenvolvedor Júnior</strong>, com foco em <strong>Desenvolvimento Web e Análise de Dados</strong>, onde possa aplicar lógica, disciplina, capacidade de aprendizado rápido e evolução contínua em ambientes colaborativos.',
@@ -60,10 +69,18 @@
       'edu.c4': 'Matemática',
       'edu.note4': 'Forte base em raciocínio lógico e resolução de problemas.',
       'skills.title': 'Conhecimentos Técnicos',
+      'skills.g1': 'Análise de Dados & Banco de Dados',
+      'skills.g2': 'Desenvolvimento Web & Full Stack',
+      'skills.g3': 'Fundamentos & Ferramentas',
       'skills.s1': 'Algoritmos',
       'skills.s2': 'Lógica de Programação',
       'skills.s7': 'Git e GitHub',
       'proj.title': 'Projetos Práticos',
+      'proj.filtersAria': 'Filtrar projetos por área',
+      'proj.fAll': 'Todos (6)',
+      'proj.fData': 'Dados',
+      'proj.fFullstack': 'Full Stack',
+      'proj.fWeb': 'Web / Apps',
       'proj.t1': 'Aplicação',
       'proj.n1': 'Calculadora FIES',
       'proj.d1': 'Aplicação prática para simulação e cálculo de financiamento estudantil (FIES).',
@@ -147,6 +164,15 @@
       'hero.aria': 'Personal information',
       'hero.status': 'Open to Internship or Junior Roles',
       'hero.headline': 'Systems Analysis & Development • Full Stack • Data Analysis',
+      'kpi.aria': 'Highlighted metrics',
+      'kpi.l1': 'Records Analyzed',
+      'kpi.s1': 'State of Data Brazil survey',
+      'kpi.l2': 'GitHub Projects',
+      'kpi.s2': 'Data, Full Stack & Web',
+      'kpi.l3': 'Analytics Stack',
+      'kpi.s3': 'Wrangling, EDA & visualization',
+      'kpi.l4': 'Academic Track',
+      'kpi.s4': 'Systems & Data Science',
       'objective.title': 'Objective',
       'objective.body':
         '<strong>Systems Analysis and Development</strong> student and <strong>Full Stack Developer</strong>. Seeking an <strong>Internship or Junior Developer</strong> opportunity focused on <strong>Web Development and Data Analysis</strong>, where I can apply logic, discipline, fast learning, and continuous growth in collaborative environments.',
@@ -185,10 +211,18 @@
       'edu.c4': 'Mathematics',
       'edu.note4': 'Strong foundation in logical reasoning and problem solving.',
       'skills.title': 'Technical Skills',
+      'skills.g1': 'Data Analysis & Databases',
+      'skills.g2': 'Web & Full Stack Development',
+      'skills.g3': 'Foundations & Tools',
       'skills.s1': 'Algorithms',
       'skills.s2': 'Programming Logic',
       'skills.s7': 'Git & GitHub',
       'proj.title': 'Practical Projects',
+      'proj.filtersAria': 'Filter projects by category',
+      'proj.fAll': 'All (6)',
+      'proj.fData': 'Data',
+      'proj.fFullstack': 'Full Stack',
+      'proj.fWeb': 'Web / Apps',
       'proj.t1': 'App',
       'proj.n1': 'FIES Calculator',
       'proj.d1': 'Practical application for student loan (FIES) simulation and calculation.',
@@ -583,6 +617,27 @@
     });
   });
 
+  const projectFilterBtns = Array.from(document.querySelectorAll('.project-filter-btn'));
+  const projectCards = Array.from(document.querySelectorAll('.project-card'));
+
+  function applyProjectFilter(filter) {
+    projectFilterBtns.forEach((btn) => {
+      const isSelected = btn.dataset.filter === filter;
+      btn.classList.toggle('is-active', isSelected);
+      btn.setAttribute('aria-pressed', String(isSelected));
+    });
+    projectCards.forEach((card) => {
+      const matches = filter === 'all' || card.dataset.category === filter;
+      card.hidden = !matches;
+    });
+  }
+
+  projectFilterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyProjectFilter(btn.dataset.filter || 'all');
+    });
+  });
+
   if (printBtn) {
     printBtn.addEventListener('click', () => {
       // ATS export: force a clean, text-first, single-column resume layout.
@@ -733,5 +788,279 @@
     });
   }
 
+  function initCursorEffects() {
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!canHover || prefersReducedMotion) return;
+
+    const spotlight = document.querySelector('.cursor-spotlight');
+    const canvas = document.querySelector('.cursor-particles');
+    const pointer = {
+      targetX: -999,
+      targetY: -999,
+      x: -999,
+      y: -999,
+      active: false,
+      initialized: false
+    };
+
+    let spotlightRafId = 0;
+
+    const syncSpotlightCoords = () => {
+      if (!spotlight) return;
+      spotlight.style.setProperty('--cursor-x', `${pointer.x.toFixed(1)}px`);
+      spotlight.style.setProperty('--cursor-y', `${pointer.y.toFixed(1)}px`);
+    };
+
+    const stepPointer = () => {
+      const dx = pointer.targetX - pointer.x;
+      const dy = pointer.targetY - pointer.y;
+
+      if (Math.abs(dx) < 0.1 && Math.abs(dy) < 0.1) {
+        pointer.x = pointer.targetX;
+        pointer.y = pointer.targetY;
+        syncSpotlightCoords();
+        spotlightRafId = 0;
+        return;
+      }
+
+      pointer.x += dx * 0.16;
+      pointer.y += dy * 0.16;
+      syncSpotlightCoords();
+      spotlightRafId = window.requestAnimationFrame(stepPointer);
+    };
+
+    document.addEventListener(
+      'pointermove',
+      (event) => {
+        if (event.pointerType === 'touch') return;
+        pointer.targetX = event.clientX;
+        pointer.targetY = event.clientY;
+        pointer.active = true;
+
+        if (!pointer.initialized) {
+          pointer.x = pointer.targetX;
+          pointer.y = pointer.targetY;
+          pointer.initialized = true;
+        }
+
+        if (spotlight) {
+          spotlight.classList.add('is-active');
+          if (!spotlightRafId) {
+            spotlightRafId = window.requestAnimationFrame(stepPointer);
+          }
+        }
+      },
+      { passive: true }
+    );
+
+    document.addEventListener('mouseleave', () => {
+      pointer.active = false;
+      if (spotlight) {
+        spotlight.classList.remove('is-active');
+      }
+    });
+
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let particles = [];
+    let particleRafId = 0;
+
+    const createParticles = (count) =>
+      Array.from({ length: count }, (_, index) => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.65,
+        vy: (Math.random() - 0.5) * 0.65,
+        isHub: index % 5 === 0,
+        radius: index % 5 === 0 ? 2.5 + Math.random() * 1.3 : 1.5 + Math.random() * 1.5,
+        alpha: index % 5 === 0 ? 0.72 + Math.random() * 0.22 : 0.52 + Math.random() * 0.34
+      }));
+
+    const resizeCanvas = () => {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const targetCount = Math.min(82, Math.max(42, Math.floor((width * height) / 21000)));
+      if (particles.length === 0) {
+        particles = createParticles(targetCount);
+      } else if (particles.length < targetCount) {
+        particles = particles.concat(createParticles(targetCount - particles.length));
+      } else if (particles.length > targetCount) {
+        particles = particles.slice(0, targetCount);
+      }
+    };
+
+    const drawParticles = () => {
+      ctx.clearRect(0, 0, width, height);
+
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      const rgb = isLight ? '5, 150, 105' : '52, 211, 153';
+      const particleAlphaScale = isLight ? 0.85 : 1;
+      const linkDist = 145;
+      const cursorDist = 220;
+      let connectedNodes = 0;
+
+      if (pointer.active) {
+        ctx.save();
+        ctx.setLineDash([4, 6]);
+        ctx.strokeStyle = `rgba(${rgb}, ${isLight ? 0.14 : 0.16})`;
+        ctx.lineWidth = 0.85;
+        ctx.beginPath();
+        ctx.moveTo(pointer.x, 0);
+        ctx.lineTo(pointer.x, height);
+        ctx.moveTo(0, pointer.y);
+        ctx.lineTo(width, pointer.y);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      for (let i = 0; i < particles.length; i += 1) {
+        const p = particles[i];
+        let cursorProximity = 0;
+
+        if (pointer.active) {
+          const dx = pointer.x - p.x;
+          const dy = pointer.y - p.y;
+          const dist = Math.hypot(dx, dy);
+
+          if (dist > 0 && dist < cursorDist) {
+            cursorProximity = 1 - dist / cursorDist;
+            connectedNodes += 1;
+            const pull = dist > 48 ? 0.024 : -0.022;
+            const factor = cursorProximity * pull;
+            p.vx += (dx / dist) * factor;
+            p.vy += (dy / dist) * factor;
+          }
+        }
+
+        // Gentle damping keeps drift smooth after cursor attraction
+        p.vx *= 0.99;
+        p.vy *= 0.99;
+
+        const speed = Math.hypot(p.vx, p.vy);
+        if (speed < 0.16) {
+          p.vx += (Math.random() - 0.5) * 0.06;
+          p.vy += (Math.random() - 0.5) * 0.06;
+        } else if (speed > 1.35) {
+          p.vx = (p.vx / speed) * 1.35;
+          p.vy = (p.vy / speed) * 1.35;
+        }
+
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < -14) p.x = width + 14;
+        else if (p.x > width + 14) p.x = -14;
+        if (p.y < -14) p.y = height + 14;
+        else if (p.y > height + 14) p.y = -14;
+
+        if (cursorProximity > 0) {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius * 2.6, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(${rgb}, ${(cursorProximity * (isLight ? 0.18 : 0.26)).toFixed(3)})`;
+          ctx.fill();
+        }
+
+        const dotAlpha = Math.min(1, p.alpha * particleAlphaScale + cursorProximity * 0.25);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius + cursorProximity * 0.7, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${rgb}, ${dotAlpha.toFixed(3)})`;
+        ctx.fill();
+
+        if (p.isHub && cursorProximity > 0) {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius + 4 + cursorProximity * 2, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(${rgb}, ${(cursorProximity * (isLight ? 0.42 : 0.58)).toFixed(3)})`;
+          ctx.lineWidth = 0.9;
+          ctx.stroke();
+        }
+
+        if (cursorProximity > 0) {
+          const lineAlpha = cursorProximity * (isLight ? 0.55 : 0.72);
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(pointer.x, pointer.y);
+          ctx.strokeStyle = `rgba(${rgb}, ${lineAlpha.toFixed(3)})`;
+          ctx.lineWidth = 1.3;
+          ctx.stroke();
+        }
+
+        for (let j = i + 1; j < particles.length; j += 1) {
+          const q = particles[j];
+          const pdx = q.x - p.x;
+          const pdy = q.y - p.y;
+          const pdist = Math.hypot(pdx, pdy);
+          if (pdist < linkDist) {
+            const lineAlpha = (1 - pdist / linkDist) * (isLight ? 0.26 : 0.38);
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = `rgba(${rgb}, ${lineAlpha.toFixed(3)})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+
+      if (pointer.active) {
+        const label = `x:${Math.round(pointer.x)} y:${Math.round(pointer.y)} | n:${connectedNodes}`;
+        ctx.font = '500 10.5px "JetBrains Mono", ui-monospace, monospace';
+        const metrics = ctx.measureText(label);
+        const padX = 7;
+        const boxW = metrics.width + padX * 2;
+        const boxH = 20;
+        const boxX = pointer.x + 14 + boxW > width - 8 ? pointer.x - boxW - 14 : pointer.x + 14;
+        const boxY = pointer.y - 26 < 8 ? pointer.y + 14 : pointer.y - 26;
+
+        ctx.fillStyle = isLight ? 'rgba(255, 255, 255, 0.88)' : 'rgba(7, 12, 10, 0.84)';
+        ctx.strokeStyle = `rgba(${rgb}, ${isLight ? 0.4 : 0.45})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(boxX, boxY, boxW, boxH, 5);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = `rgba(${rgb}, ${isLight ? 0.95 : 0.92})`;
+        ctx.textBaseline = 'middle';
+        ctx.fillText(label, boxX + padX, boxY + boxH / 2 + 0.5);
+      }
+
+      particleRafId = window.requestAnimationFrame(drawParticles);
+    };
+
+    const startParticles = () => {
+      if (!particleRafId && !document.hidden) {
+        particleRafId = window.requestAnimationFrame(drawParticles);
+      }
+    };
+
+    const stopParticles = () => {
+      if (particleRafId) {
+        window.cancelAnimationFrame(particleRafId);
+        particleRafId = 0;
+      }
+    };
+
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas, { passive: true });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopParticles();
+      else startParticles();
+    });
+    startParticles();
+  }
+
+  initCursorEffects();
   applyLanguage(currentLang);
 })();

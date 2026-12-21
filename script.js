@@ -457,6 +457,12 @@
         alt: 'Prévia da análise Raio-X do Mercado de Dados no Brasil',
         summary:
           'Análise exploratória de dados sobre o mercado de trabalho de dados e IA no Brasil, construída em Python a partir de 22.686 respostas harmonizadas da pesquisa oficial State of Data Brazil (6 edições, de 2019 a 2025/26).',
+        metrics: [
+          { value: '22.686', label: 'Respostas harmonizadas', sub: 'Base State of Data' },
+          { value: '20.409', label: 'Profissionais ativos', sub: 'Com salário informado' },
+          { value: '6 edições', label: 'Série histórica', sub: '2019 a 2025/26' },
+          { value: '6 gráficos', label: 'Alta resolução', sub: 'Visualizações 300 dpi' }
+        ],
         features: [
           'Auditoria, limpeza e engenharia de variáveis em Jupyter Notebook (separação raw vs. processed e tratamento de faixas salariais abertas).',
           'Mapeamento de cargos, senioridade e distribuição regional entre 20.409 profissionais ativos com salário informado.',
@@ -470,6 +476,12 @@
         alt: 'Preview of the Brazil Data Market X-Ray analysis',
         summary:
           'Exploratory data analysis on Brazil’s data and AI job market, built in Python from 22,686 harmonized responses of the official State of Data Brazil survey (6 editions, from 2019 to 2025/26).',
+        metrics: [
+          { value: '22,686', label: 'Harmonized responses', sub: 'State of Data dataset' },
+          { value: '20,409', label: 'Active professionals', sub: 'With reported salary' },
+          { value: '6 editions', label: 'Time series', sub: '2019 to 2025/26' },
+          { value: '6 charts', label: 'High resolution', sub: '300 dpi exports' }
+        ],
         features: [
           'Data auditing, cleaning, and feature engineering in Jupyter Notebook (raw vs. processed split and open-ended salary bracket handling).',
           'Breakdown of roles, seniority levels, and regional distribution across 20,409 active professionals with reported salaries.',
@@ -494,6 +506,7 @@
   const modalTag = document.getElementById('modal-tag');
   const modalTitle = document.getElementById('modal-title');
   const modalSummary = document.getElementById('modal-summary');
+  const modalMetrics = document.getElementById('modal-metrics');
   const modalFeatures = document.getElementById('modal-features');
   const modalStack = document.getElementById('modal-stack');
   const modalRepoLink = document.getElementById('modal-repo-link');
@@ -572,6 +585,9 @@
     }
 
     applyTheme(currentTheme);
+    if (activeProjectId && projectModal && !projectModal.hidden) {
+      renderProjectModal(activeProjectId);
+    }
   }
 
   if (themeToggleBtn) {
@@ -667,6 +683,34 @@
     modalTitle.textContent = copy.title;
     modalSummary.textContent = copy.summary;
     modalRepoLink.href = project.repo;
+
+    if (modalMetrics) {
+      modalMetrics.replaceChildren();
+      if (Array.isArray(copy.metrics) && copy.metrics.length > 0) {
+        copy.metrics.forEach((metric) => {
+          const card = document.createElement('div');
+          card.className = 'modal-metric';
+
+          const value = document.createElement('strong');
+          value.className = 'modal-metric-value';
+          value.textContent = metric.value;
+
+          const label = document.createElement('span');
+          label.className = 'modal-metric-label';
+          label.textContent = metric.label;
+
+          const sub = document.createElement('span');
+          sub.className = 'modal-metric-sub';
+          sub.textContent = metric.sub;
+
+          card.append(value, label, sub);
+          modalMetrics.appendChild(card);
+        });
+        modalMetrics.hidden = false;
+      } else {
+        modalMetrics.hidden = true;
+      }
+    }
 
     modalFeatures.replaceChildren();
     copy.features.forEach((item) => {

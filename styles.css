@@ -80,6 +80,37 @@ body{
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
+/* Accessibility: Skip Link & Focus Ring */
+.skip-link{
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 200;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  background: var(--emerald);
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--shadow-md);
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus{
+  top: 0.75rem;
+}
+
+a:focus-visible,
+button:focus-visible{
+  outline: 2px solid var(--emerald-bright);
+  outline-offset: 2px;
+}
+
+main:focus{
+  outline: none;
+}
+
 /* Top Navigation */
 .topbar{
   position: sticky;
@@ -125,16 +156,206 @@ body{
 }
 
 .nav-links a{
+  position: relative;
   color: var(--text-muted);
   text-decoration: none;
   font-size: 0.86rem;
   font-weight: 500;
+  padding: 0.2rem 0;
   transition: color 0.2s ease;
   white-space: nowrap;
 }
 
-.nav-links a:hover{
+.nav-links a::after{
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--emerald-bright);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.2s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.is-active{
   color: var(--emerald-bright);
+}
+
+.nav-links a.is-active::after{
+  transform: scaleX(1);
+}
+
+.icon-btn.mobile-menu-btn{
+  display: none;
+}
+
+.mobile-menu-btn .icon-close{
+  display: none;
+}
+
+.mobile-menu-btn[aria-expanded="true"] .icon-menu{
+  display: none;
+}
+
+.mobile-menu-btn[aria-expanded="true"] .icon-close{
+  display: block;
+}
+
+.scroll-progress{
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.scroll-progress-track{
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(52, 211, 153, 0.28) 0 1px,
+      transparent 1px 36px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(52, 211, 153, 0.1) 0 1px,
+      transparent 1px 9px
+    ),
+    rgba(16, 185, 129, 0.08);
+}
+
+.scroll-progress-fill{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    #047857 0%,
+    #10b981 35%,
+    #34d399 75%,
+    #a7f3d0 100%
+  );
+  background-size: 200% 100%;
+  box-shadow:
+    0 0 10px rgba(52, 211, 153, 0.72),
+    0 0 22px rgba(16, 185, 129, 0.38);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+  animation: progress-stream 3.2s linear infinite;
+}
+
+@keyframes progress-stream{
+  0%{ background-position: 200% 0; }
+  100%{ background-position: 0% 0; }
+}
+
+.scroll-progress-head{
+  position: absolute;
+  top: 50%;
+  left: var(--scroll-pct, 0%);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ecfdf5;
+  border: 1.5px solid #34d399;
+  box-shadow:
+    0 0 0 3px rgba(16, 185, 129, 0.26),
+    0 0 12px rgba(52, 211, 153, 0.95),
+    0 0 22px rgba(16, 185, 129, 0.55);
+  transform: translate(-50%, -50%) scale(0.4);
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  will-change: left;
+}
+
+.scroll-progress-readout{
+  position: absolute;
+  top: calc(100% + 6px);
+  left: clamp(46px, var(--scroll-pct, 0%), calc(100% - 46px));
+  transform: translateX(-50%) translateY(-4px);
+  padding: 0.12rem 0.45rem;
+  border-radius: 5px;
+  background: rgba(7, 12, 10, 0.88);
+  border: 1px solid rgba(52, 211, 153, 0.42);
+  color: #34d399;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42), 0 0 10px rgba(16, 185, 129, 0.16);
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  will-change: left;
+}
+
+.scroll-progress.is-active .scroll-progress-head{
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.scroll-progress.is-active .scroll-progress-readout{
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+:root[data-theme="light"] .scroll-progress-track{
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(5, 150, 105, 0.25) 0 1px,
+      transparent 1px 36px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(5, 150, 105, 0.09) 0 1px,
+      transparent 1px 9px
+    ),
+    rgba(5, 150, 105, 0.08);
+}
+
+:root[data-theme="light"] .scroll-progress-fill{
+  background: linear-gradient(
+    90deg,
+    #065f46 0%,
+    #059669 45%,
+    #10b981 85%,
+    #34d399 100%
+  );
+  background-size: 200% 100%;
+  box-shadow: 0 0 8px rgba(5, 150, 105, 0.42);
+}
+
+:root[data-theme="light"] .scroll-progress-head{
+  background: #ffffff;
+  border-color: #059669;
+  box-shadow:
+    0 0 0 3px rgba(5, 150, 105, 0.2),
+    0 0 10px rgba(5, 150, 105, 0.55);
+}
+
+:root[data-theme="light"] .scroll-progress-readout{
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(5, 150, 105, 0.42);
+  color: #047857;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.1);
+}
+
+@media (prefers-reduced-motion: reduce){
+  .scroll-progress-fill{
+    animation: none;
+  }
 }
 
 .topbar-controls{
@@ -1272,6 +1493,18 @@ main{
   box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
 }
 
+.form-row input.is-invalid,
+.form-row textarea.is-invalid{
+  border-color: #f87171;
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.16);
+}
+
+:root[data-theme="light"] .form-row input.is-invalid,
+:root[data-theme="light"] .form-row textarea.is-invalid{
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+}
+
 .form-actions{
   display: flex;
   flex-wrap: wrap;
@@ -1398,6 +1631,37 @@ main{
   text-align: center;
 }
 
+/* Back to Top Button */
+.back-to-top{
+  position: fixed;
+  right: 1.4rem;
+  bottom: 5.15rem;
+  z-index: 44;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--emerald-bright);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.back-to-top[hidden]{
+  display: none;
+}
+
+.back-to-top:hover{
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
 /* Floating WhatsApp Button */
 .whatsapp-fab{
   position: fixed;
@@ -1423,8 +1687,43 @@ main{
 
 /* Responsive */
 @media (max-width: 860px){
+  .topbar-inner{
+    flex-wrap: wrap;
+  }
+
+  .icon-btn.mobile-menu-btn{
+    display: inline-flex;
+  }
+
   .nav-links{
     display: none;
+    order: 3;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+    padding-top: 0.65rem;
+    margin-top: 0.35rem;
+    border-top: 1px solid var(--divider);
+  }
+
+  .nav-links.is-open{
+    display: flex;
+  }
+
+  .nav-links a{
+    display: block;
+    padding: 0.5rem 0.6rem;
+    border-radius: 8px;
+  }
+
+  .nav-links a::after{
+    display: none;
+  }
+
+  .nav-links a:hover,
+  .nav-links a.is-active{
+    background: rgba(16, 185, 129, 0.12);
   }
 
   .kpi-strip{
@@ -1484,6 +1783,8 @@ main{
   }
 
   .topbar,
+  .skip-link,
+  .back-to-top,
   .cursor-spotlight,
   .cursor-particles,
   .kpi-strip,
@@ -1567,6 +1868,8 @@ main{
   }
 
   html.ats-print .topbar,
+  html.ats-print .skip-link,
+  html.ats-print .back-to-top,
   html.ats-print .photo-wrap,
   html.ats-print .kpi-strip,
   html.ats-print .status-badge,
@@ -1584,6 +1887,15 @@ main{
   html.ats-print .footer-bottom,
   html.ats-print address svg{
     display: none !important;
+  }
+
+  html.ats-print .action-pill--whatsapp{
+    display: none !important;
+  }
+
+  html.ats-print .action-pill[href^="http"]::after{
+    content: ": " attr(href);
+    font-weight: 400;
   }
 
   html.ats-print .container{
@@ -1949,7 +2261,10 @@ main{
   }
 
   html.ats-print .project-card[data-ats-project] .project-actions{
-    display: block;
+    display: block !important;
+    margin-top: 2pt;
+    padding-top: 0;
+    border-top: 0;
   }
 
   html.ats-print .project-card[data-ats-project] .project-details-btn{
@@ -1959,6 +2274,17 @@ main{
   html.ats-print .project-card[data-ats-project] .project-link{
     display: inline;
     color: #000000 !important;
+    font-size: 8pt;
     font-weight: 700;
+    text-decoration: none;
+  }
+
+  html.ats-print .project-card[data-ats-project] .project-link span{
+    display: none;
+  }
+
+  html.ats-print .project-card[data-ats-project] .project-link::after{
+    content: attr(href);
+    font-weight: 400;
   }
 }

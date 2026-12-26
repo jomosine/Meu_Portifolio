@@ -15,7 +15,7 @@ Portfólio web profissional e currículo interativo de **José Mota e Silva Neto
 - **Experiência em Abas Acessíveis:** navegação por clique e teclado (`ArrowLeft` / `ArrowRight`) entre experiência atual e experiências anteriores.
 - **Contato Direto:** formulário com validação e destaque de campos inválidos, envio formatado via **WhatsApp** ou **E-mail**, e botão para copiar e-mail com um clique.
 - **Navegação Responsiva & Acessibilidade:** menu mobile colapsável, barra de progresso de leitura, *scroll spy* destacando a seção ativa, link *skip-to-content* e botão voltar ao topo.
-- **Efeitos Visuais Sutis:** *spotlight* de cursor e rede de partículas conectadas em Canvas (desativados automaticamente em dispositivos touch ou quando `prefers-reduced-motion: reduce` está ativo).
+- **Efeitos Visuais & Microinterações:** *spotlight* de cursor, rede de partículas conectadas em Canvas, barra de progresso temática com telemetria (`// 03 · 39%`) e efeito **Magnet** com física de mola e inclinação 3D nos botões e CTAs (desativados automaticamente em dispositivos touch ou quando `prefers-reduced-motion: reduce` está ativo).
 
 ## 🛠️ Tecnologias Utilizadas
 
@@ -29,6 +29,7 @@ Portfólio web profissional e currículo interativo de **José Mota e Silva Neto
 .
 ├── index.html          # Página principal do portfólio
 ├── styles.css          # Estilos (Dark/Light, responsivo, animações e Print/ATS)
+├── magnet.js           # Motor de física de mola (efeito Magnet inspirado no React Bits)
 ├── script.js           # i18n, tema, modal, filtros, formulário, scroll spy e partículas
 ├── foto-perfil.jpg     # Foto de perfil
 ├── assets/

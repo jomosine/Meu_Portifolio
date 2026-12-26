@@ -1328,7 +1328,179 @@
     startParticles();
   }
 
+  function initPortfolioMagnets() {
+    if (!window.Magnet || typeof window.Magnet.enhance !== 'function') return;
+
+    const brand = document.querySelector('.brand');
+    if (brand) {
+      window.Magnet.enhance(brand, {
+        padding: 50,
+        magnetStrength: 3.5,
+        maxOffset: 8,
+        scale: 1.03,
+        spring: { stiffness: 190, damping: 18, mass: 1 }
+      });
+    }
+
+    if (printBtn) {
+      window.Magnet.enhance(printBtn, {
+        padding: 60,
+        magnetStrength: 2.8,
+        maxOffset: 10,
+        tilt: 5,
+        scale: 1.04,
+        spring: { stiffness: 180, damping: 16, mass: 1 }
+      });
+    }
+
+    const photoWrap = document.querySelector('.photo-wrap');
+    if (photoWrap) {
+      window.Magnet.enhance(photoWrap, {
+        padding: 75,
+        magnetStrength: 5,
+        maxOffset: 10,
+        tilt: 9,
+        scale: 1.03,
+        spring: { stiffness: 150, damping: 18, mass: 1 }
+      });
+    }
+
+    document.querySelectorAll('.contact-actions .action-pill').forEach((pill) => {
+      window.Magnet.enhance(pill, {
+        padding: 52,
+        magnetStrength: 2.8,
+        maxOffset: 10,
+        tilt: 5,
+        scale: 1.04,
+        spring: { stiffness: 185, damping: 16, mass: 1 }
+      });
+    });
+
+    document.querySelectorAll('.kpi-strip .kpi-card').forEach((card) => {
+      window.Magnet.enhance(card, {
+        padding: 48,
+        magnetStrength: 6.5,
+        maxOffset: 8,
+        tilt: 6.5,
+        scale: 1.03,
+        wrapperClassName: 'magnet-wrapper--card',
+        spring: { stiffness: 175, damping: 17, mass: 1 }
+      });
+    });
+
+    document.querySelectorAll('.project-details-btn').forEach((btn) => {
+      window.Magnet.enhance(btn, {
+        padding: 55,
+        magnetStrength: 2.8,
+        maxOffset: 9,
+        tilt: 4,
+        scale: 1.04,
+        spring: { stiffness: 185, damping: 16, mass: 1 }
+      });
+    });
+
+    document.querySelectorAll('.edu-grid .edu-card').forEach((card) => {
+      window.Magnet.enhance(card, {
+        padding: 48,
+        magnetStrength: 8.5,
+        maxOffset: 8,
+        tilt: 5.5,
+        scale: 1.02,
+        wrapperClassName: 'magnet-wrapper--card',
+        spring: { stiffness: 165, damping: 18, mass: 1 }
+      });
+    });
+
+    if (typeof window.Magnet.enhanceInner === 'function') {
+      document.querySelectorAll('.skills-list li').forEach((item) => {
+        window.Magnet.enhanceInner(item, {
+          padding: 40,
+          magnetStrength: 3,
+          maxOffset: 8,
+          tilt: 5.5,
+          scale: 1.06,
+          wrapperClassName: 'magnet-list-item',
+          spring: { stiffness: 190, damping: 15, mass: 1 }
+        });
+      });
+
+      document.querySelectorAll('.soft-skills-list li').forEach((item) => {
+        window.Magnet.enhanceInner(item, {
+          padding: 38,
+          magnetStrength: 3.2,
+          maxOffset: 7,
+          tilt: 5,
+          scale: 1.06,
+          wrapperClassName: 'magnet-list-item',
+          spring: { stiffness: 190, damping: 15, mass: 1 }
+        });
+      });
+    }
+
+    document.querySelectorAll('.contact-quick-links .whatsapp-cta, .contact-quick-links .copy-email-btn').forEach((btn) => {
+      window.Magnet.enhance(btn, {
+        padding: 60,
+        magnetStrength: 3.2,
+        maxOffset: 9,
+        tilt: 4,
+        scale: 1.02,
+        wrapperClassName: 'magnet-wrapper--block',
+        spring: { stiffness: 175, damping: 17, mass: 1 }
+      });
+    });
+
+    document.querySelectorAll('.contact-form .btn-submit').forEach((btn) => {
+      window.Magnet.enhance(btn, {
+        padding: 55,
+        magnetStrength: 3.2,
+        maxOffset: 9,
+        tilt: 4,
+        scale: 1.02,
+        wrapperClassName: 'magnet-wrapper--flex',
+        spring: { stiffness: 175, damping: 17, mass: 1 }
+      });
+    });
+
+    if (modalRepoLink) {
+      window.Magnet.enhance(modalRepoLink, {
+        padding: 55,
+        magnetStrength: 3.2,
+        maxOffset: 9,
+        tilt: 4,
+        scale: 1.02,
+        wrapperClassName: 'magnet-wrapper--modal-cta',
+        spring: { stiffness: 180, damping: 16, mass: 1 }
+      });
+    }
+
+    const whatsappFab = document.querySelector('.whatsapp-fab');
+    if (whatsappFab) {
+      window.Magnet.enhance(whatsappFab, {
+        padding: 85,
+        magnetStrength: 2.1,
+        maxOffset: 14,
+        tilt: 7,
+        scale: 1.08,
+        wrapperClassName: 'magnet-wrapper--fab-whatsapp',
+        spring: { stiffness: 195, damping: 14, mass: 1 }
+      });
+    }
+
+    if (backToTopBtn) {
+      window.Magnet.enhance(backToTopBtn, {
+        padding: 75,
+        magnetStrength: 2.2,
+        maxOffset: 12,
+        tilt: 6,
+        scale: 1.07,
+        wrapperClassName: 'magnet-wrapper--fab-top',
+        spring: { stiffness: 195, damping: 14, mass: 1 }
+      });
+    }
+  }
+
   initCursorEffects();
   initScrollIndicators();
+  initPortfolioMagnets();
   applyLanguage(currentLang);
 })();

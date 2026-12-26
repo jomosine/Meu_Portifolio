@@ -86,9 +86,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=17">
+  <link rel="stylesheet" href="styles.css?v=18">
+  <link rel="stylesheet" href="accordion-gallery.css?v=1">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
+  <script src="accordion-gallery.js?v=1" defer></script>
   <script src="magnet.js?v=2" defer></script>
-  <script src="script.js?v=24" defer></script>
+  <script src="script.js?v=25" defer></script>
 </head>
 
 <body>
@@ -362,14 +365,41 @@
           <h2 id="projetos-title" data-i18n="proj.title">Projetos Práticos</h2>
         </div>
 
-        <div class="project-filters" role="group" aria-label="Filtrar projetos por área" data-i18n-aria="proj.filtersAria">
-          <button type="button" class="project-filter-btn is-active" data-filter="all" aria-pressed="true" data-i18n="proj.fAll">Todos (6)</button>
-          <button type="button" class="project-filter-btn" data-filter="dados" aria-pressed="false" data-i18n="proj.fData">Dados</button>
-          <button type="button" class="project-filter-btn" data-filter="fullstack" aria-pressed="false" data-i18n="proj.fFullstack">Full Stack</button>
-          <button type="button" class="project-filter-btn" data-filter="web" aria-pressed="false" data-i18n="proj.fWeb">Web / Apps</button>
+        <div class="projects-toolbar">
+          <div class="project-filters" role="group" aria-label="Filtrar projetos por área" data-i18n-aria="proj.filtersAria">
+            <button type="button" class="project-filter-btn is-active" data-filter="all" aria-pressed="true" data-i18n="proj.fAll">Todos (6)</button>
+            <button type="button" class="project-filter-btn" data-filter="dados" aria-pressed="false" data-i18n="proj.fData">Dados</button>
+            <button type="button" class="project-filter-btn" data-filter="fullstack" aria-pressed="false" data-i18n="proj.fFullstack">Full Stack</button>
+            <button type="button" class="project-filter-btn" data-filter="web" aria-pressed="false" data-i18n="proj.fWeb">Web / Apps</button>
+          </div>
+
+          <div class="projects-view-switch" role="group" aria-label="Alternar visualização de projetos" data-i18n-aria="proj.viewAria">
+            <button type="button" class="projects-view-btn is-active" data-projects-view="gallery" aria-pressed="true">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="10" height="16" rx="2"></rect>
+                <rect x="15" y="4" width="3" height="16" rx="1"></rect>
+                <rect x="20" y="4" width="2" height="16" rx="1"></rect>
+              </svg>
+              <span data-i18n="proj.viewGallery">Galeria</span>
+            </button>
+            <button type="button" class="projects-view-btn" data-projects-view="grid" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+              </svg>
+              <span data-i18n="proj.viewGrid">Grade</span>
+            </button>
+          </div>
         </div>
 
-        <div class="projects-grid">
+        <div id="projects-gallery-wrap" class="projects-gallery-wrap">
+          <div id="projects-accordion-gallery"></div>
+          <p class="projects-gallery-hint" data-i18n="proj.galleryHint">Passe o cursor ou use as setas para expandir • Clique no projeto aberto para ver detalhes</p>
+        </div>
+
+        <div id="projects-grid" class="projects-grid" hidden>
           <article class="project-card" data-category="dados" data-ats-project="raiox">
             <button type="button" class="project-thumb-btn" data-project-id="raiox" aria-label="Ver detalhes de Raio-X do Mercado de Dados" data-i18n-aria="proj.openRaiox">
               <img class="project-thumb" src="assets/projects/raio-x-dados.png" alt="Prévia da análise Raio-X do Mercado de Dados no Brasil" width="1280" height="720" loading="lazy" decoding="async">

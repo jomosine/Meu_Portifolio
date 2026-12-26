@@ -11,7 +11,7 @@ Portfólio web profissional e currículo interativo de **José Mota e Silva Neto
 - **Internacionalização (PT-BR / EN):** tradução completa da interface, projetos, modais e links de contato, com preferência salva em `localStorage`.
 - **Tema Dark / Light:** estética dark-tech esmeralda com alternância instantânea e persistência local sem flash de tema.
 - **Exportação de Currículo em PDF (ATS-friendly):** botão **Salvar PDF** com folha de estilo dedicada (`@media print` + `html.ats-print`) que gera um currículo limpo de 1 página em A4 otimizado para leitura por sistemas ATS, preservando URLs clicáveis e visíveis.
-- **Portfólio Interativo de Projetos:** filtros por categoria (*Dados*, *Full Stack*, *Web / Apps*) e modal acessível com foco travado (*focus trap*), métricas, lista de funcionalidades, stack e link direto para o GitHub.
+- **Portfólio Interativo de Projetos:** **Galeria Acordeão** com animações GSAP (rotação 3D, parallax interno, grayscale-para-cor e alternância entre *Galeria* e *Grade*), filtros por categoria (*Dados*, *Full Stack*, *Web / Apps*) e modal acessível com foco travado (*focus trap*), métricas, funcionalidades, stack e link direto para o GitHub.
 - **Experiência em Abas Acessíveis:** navegação por clique e teclado (`ArrowLeft` / `ArrowRight`) entre experiência atual e experiências anteriores.
 - **Contato Direto:** formulário com validação e destaque de campos inválidos, envio formatado via **WhatsApp** ou **E-mail**, e botão para copiar e-mail com um clique.
 - **Navegação Responsiva & Acessibilidade:** menu mobile colapsável, barra de progresso de leitura, *scroll spy* destacando a seção ativa, link *skip-to-content* e botão voltar ao topo.
@@ -27,10 +27,12 @@ Portfólio web profissional e currículo interativo de **José Mota e Silva Neto
 
 ```text
 .
-├── index.html          # Página principal do portfólio
-├── styles.css          # Estilos (Dark/Light, responsivo, animações e Print/ATS)
-├── magnet.js           # Motor de física de mola (efeito Magnet inspirado no React Bits)
-├── script.js           # i18n, tema, modal, filtros, formulário, scroll spy e partículas
+├── index.html              # Página principal do portfólio
+├── styles.css              # Estilos (Dark/Light, responsivo, animações e Print/ATS)
+├── accordion-gallery.css   # Estilos da galeria acordeão 3D de projetos
+├── accordion-gallery.js    # Galeria acordeão interativa (GSAP + fallback CSS)
+├── magnet.js               # Motor de física de mola (efeito Magnet inspirado no React Bits)
+├── script.js               # i18n, tema, modal, filtros, formulário, scroll spy e partículas
 ├── foto-perfil.jpg     # Foto de perfil
 ├── assets/
 │   ├── favicon.svg     # Ícone do navegador

@@ -82,6 +82,11 @@
       'skills.s7': 'Git e GitHub',
       'proj.title': 'Projetos Práticos',
       'proj.filtersAria': 'Filtrar projetos por área',
+      'proj.viewAria': 'Alternar visualização de projetos',
+      'proj.viewGallery': 'Galeria',
+      'proj.viewGrid': 'Grade',
+      'proj.galleryAria': 'Galeria interativa de projetos em acordeão',
+      'proj.galleryHint': 'Passe o cursor ou use as setas para expandir • Clique no projeto aberto para ver detalhes',
       'proj.fAll': 'Todos (6)',
       'proj.fData': 'Dados',
       'proj.fFullstack': 'Full Stack',
@@ -229,6 +234,11 @@
       'skills.s7': 'Git & GitHub',
       'proj.title': 'Practical Projects',
       'proj.filtersAria': 'Filter projects by category',
+      'proj.viewAria': 'Switch projects layout view',
+      'proj.viewGallery': 'Gallery',
+      'proj.viewGrid': 'Grid',
+      'proj.galleryAria': 'Interactive project accordion gallery',
+      'proj.galleryHint': 'Hover or use arrow keys to expand • Click the open project for details',
       'proj.fAll': 'All (6)',
       'proj.fData': 'Data',
       'proj.fFullstack': 'Full Stack',
@@ -611,6 +621,10 @@
     }
 
     applyTheme(currentTheme);
+    if (projectsGallery) {
+      projectsGallery.setAriaLabel(t('proj.galleryAria'));
+      syncProjectsGallery(false);
+    }
     if (mobileMenuToggle) {
       const isMenuOpen = mobileMenuToggle.getAttribute('aria-expanded') === 'true';
       mobileMenuToggle.setAttribute('aria-label', isMenuOpen ? t('nav.menuClose') : t('nav.menuOpen'));
@@ -780,22 +794,119 @@
 
   const projectFilterBtns = Array.from(document.querySelectorAll('.project-filter-btn'));
   const projectCards = Array.from(document.querySelectorAll('.project-card'));
+  const projectViewBtns = Array.from(document.querySelectorAll('.projects-view-btn'));
+  const projectsGalleryWrap = document.getElementById('projects-gallery-wrap');
+  const projectsGalleryMount = document.getElementById('projects-accordion-gallery');
+  const projectsGrid = document.getElementById('projects-grid');
+
+  const galleryOrder = [
+    { id: 'raiox', category: 'dados', descKey: 'proj.d6' },
+    { id: 'rotafacil', category: 'fullstack', descKey: 'proj.d3' },
+    { id: 'fies', category: 'web', descKey: 'proj.d1' },
+    { id: 'imc', category: 'web', descKey: 'proj.d2' },
+    { id: 'portfolio', category: 'web', descKey: 'proj.d4' },
+    { id: 'signos', category: 'web', descKey: 'proj.d5' }
+  ];
+
+  let activeProjectFilter = 'all';
+  let activeProjectsView = 'gallery';
+  let projectsGallery = null;
+
+  function buildGalleryItems(filter) {
+    return galleryOrder
+      .filter((entry) => filter === 'all' || entry.category === filter)
+      .map((entry) => {
+        const detail = projectDetails[entry.id];
+        const copy = (detail && (detail[currentLang] || detail['pt-BR'])) || {};
+        return {
+          id: entry.id,
+          image: detail ? detail.image : '',
+          alt: copy.alt || copy.title || '',
+          tag: copy.tag || '',
+          label: copy.title || '',
+          desc: t(entry.descKey),
+          ctaLabel: t('proj.details'),
+          repoUrl: detail ? detail.repo : '',
+          repoLabel: 'GitHub',
+          ariaLabel: `${copy.title || ''} — ${t('proj.details')}`
+        };
+      });
+  }
+
+  function syncProjectsGallery(resetIndex) {
+    if (!projectsGalleryMount || !window.AccordionGallery) return;
+    const items = buildGalleryItems(activeProjectFilter);
+    const defaultIdx = resetIndex ? 0 : undefined;
+
+    if (!projectsGallery) {
+      projectsGallery = window.AccordionGallery.create(projectsGalleryMount, {
+        items,
+        defaultIndex: 0,
+        expandRatio: 0.52,
+        height: 410,
+        gap: 10,
+        radius: 14,
+        duration: 0.6,
+        ease: 'power3.out',
+        parallax: 0.5,
+        tilt: 8,
+        stagger: 0.06,
+        trigger: 'hover',
+        grayscale: true,
+        showLabels: true,
+        ariaLabel: t('proj.galleryAria'),
+        onSelectActive(item, triggerEl) {
+          if (item && item.id) {
+            openProjectModal(item.id, triggerEl);
+          }
+        }
+      });
+    } else {
+      projectsGallery.setItems(items, defaultIdx);
+    }
+  }
+
+  function applyProjectsView(view) {
+    activeProjectsView = view === 'grid' ? 'grid' : 'gallery';
+    const isGallery = activeProjectsView === 'gallery';
+
+    projectViewBtns.forEach((btn) => {
+      const selected = btn.dataset.projectsView === activeProjectsView;
+      btn.classList.toggle('is-active', selected);
+      btn.setAttribute('aria-pressed', String(selected));
+    });
+
+    if (projectsGalleryWrap) projectsGalleryWrap.hidden = !isGallery;
+    if (projectsGrid) projectsGrid.hidden = isGallery;
+
+    if (isGallery && projectsGallery) {
+      window.requestAnimationFrame(() => projectsGallery.refresh());
+    }
+  }
 
   function applyProjectFilter(filter) {
+    activeProjectFilter = filter || 'all';
     projectFilterBtns.forEach((btn) => {
-      const isSelected = btn.dataset.filter === filter;
+      const isSelected = btn.dataset.filter === activeProjectFilter;
       btn.classList.toggle('is-active', isSelected);
       btn.setAttribute('aria-pressed', String(isSelected));
     });
     projectCards.forEach((card) => {
-      const matches = filter === 'all' || card.dataset.category === filter;
+      const matches = activeProjectFilter === 'all' || card.dataset.category === activeProjectFilter;
       card.hidden = !matches;
     });
+    syncProjectsGallery(true);
   }
 
   projectFilterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       applyProjectFilter(btn.dataset.filter || 'all');
+    });
+  });
+
+  projectViewBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyProjectsView(btn.dataset.projectsView || 'gallery');
     });
   });
 
@@ -1502,5 +1613,7 @@
   initCursorEffects();
   initScrollIndicators();
   initPortfolioMagnets();
+  syncProjectsGallery(true);
+  applyProjectsView('gallery');
   applyLanguage(currentLang);
 })();

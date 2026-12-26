@@ -34,6 +34,41 @@
   <meta name="twitter:title" content="José Mota e Silva Neto — Desenvolvedor Full Stack &amp; Análise de Dados">
   <meta name="twitter:description" content="Estudante de Análise e Desenvolvimento de Sistemas e Desenvolvedor Full Stack. Projetos em Análise de Dados, Desenvolvimento Web, Python, Pandas, SQL e JavaScript.">
   <meta name="twitter:image" content="https://portifolio-two-ashy-21.vercel.app/assets/og-cover.png">
+
+  <!-- Structured Data (SEO) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "José Mota e Silva Neto",
+      "url": "https://portifolio-two-ashy-21.vercel.app/",
+      "image": "https://portifolio-two-ashy-21.vercel.app/foto-perfil.jpg",
+      "jobTitle": "Desenvolvedor Full Stack & Analista de Dados",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Aquiraz",
+        "addressRegion": "CE",
+        "addressCountry": "BR"
+      },
+      "email": "mailto:jomosine@hotmail.com",
+      "sameAs": [
+        "https://www.linkedin.com/in/mota-neto-data/",
+        "https://github.com/jomosine"
+      ],
+      "knowsAbout": [
+        "Python",
+        "Pandas",
+        "SQL",
+        "Data Analysis",
+        "JavaScript",
+        "TypeScript",
+        "React",
+        "Node.js",
+        "HTML5",
+        "CSS3"
+      ]
+    }
+  </script>
   <script>
     (function () {
       try {
@@ -51,17 +86,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=12">
-  <script src="script.js?v=19" defer></script>
+  <link rel="stylesheet" href="styles.css?v=14">
+  <script src="script.js?v=21" defer></script>
 </head>
 
 <body>
+  <a class="skip-link" href="#conteudo-principal" data-i18n="nav.skip">Pular para o conteúdo principal</a>
   <div class="cursor-spotlight" aria-hidden="true"></div>
   <canvas class="cursor-particles" aria-hidden="true"></canvas>
   <nav class="topbar" aria-label="Navegação principal" data-i18n-aria="nav.aria">
     <div class="topbar-inner">
       <a class="brand" href="#topo"><span class="brand-accent">&lt;</span>mota.neto<span class="brand-accent">/&gt;</span></a>
-      <ul class="nav-links">
+      <ul id="nav-links" class="nav-links">
         <li><a href="#objetivo" data-i18n="nav.objective">Objetivo</a></li>
         <li><a href="#experiencia" data-i18n="nav.experience">Experiência</a></li>
         <li><a href="#projetos" data-i18n="nav.projects">Projetos</a></li>
@@ -100,14 +136,32 @@
           </svg>
           <span data-i18n="controls.savePdf">Salvar PDF</span>
         </button>
+
+        <button id="mobile-menu-toggle" class="icon-btn mobile-menu-btn" type="button" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="nav-links">
+          <svg class="icon-menu" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
       </div>
+    </div>
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true">
+      <div class="scroll-progress-track"></div>
+      <span id="scroll-progress-bar" class="scroll-progress-fill"></span>
+      <span id="scroll-progress-head" class="scroll-progress-head"></span>
+      <span id="scroll-progress-readout" class="scroll-progress-readout">// 00 · 0%</span>
     </div>
   </nav>
 
   <div class="container" id="topo">
     <header class="site-header" aria-label="Informações pessoais" data-i18n-aria="hero.aria">
       <div class="photo-wrap">
-        <img class="profile-photo" src="foto-perfil.jpg" alt="Foto de José Mota e Silva Neto">
+        <img class="profile-photo" src="foto-perfil.jpg" alt="Foto de José Mota e Silva Neto" width="132" height="132" decoding="async" fetchpriority="high">
       </div>
       <div class="contact">
         <div class="status-badge">
@@ -166,7 +220,7 @@
       </div>
     </header>
 
-    <main>
+    <main id="conteudo-principal" tabindex="-1">
       <section class="kpi-strip" aria-label="Indicadores em destaque" data-i18n-aria="kpi.aria">
         <article class="kpi-card kpi-card--highlight">
           <div class="kpi-head">
@@ -175,7 +229,7 @@
               <polyline points="2 15 11 11 19 13 29 6 38 8 46 2"></polyline>
             </svg>
           </div>
-          <strong class="kpi-value">22.686</strong>
+          <strong class="kpi-value" data-i18n="kpi.v1">22.686</strong>
           <span class="kpi-sub" data-i18n="kpi.s1">Pesquisa State of Data Brazil</span>
         </article>
 
@@ -317,7 +371,7 @@
         <div class="projects-grid">
           <article class="project-card" data-category="dados" data-ats-project="raiox">
             <button type="button" class="project-thumb-btn" data-project-id="raiox" aria-label="Ver detalhes de Raio-X do Mercado de Dados" data-i18n-aria="proj.openRaiox">
-              <img class="project-thumb" src="assets/projects/raio-x-dados.png" alt="Prévia da análise Raio-X do Mercado de Dados no Brasil" loading="lazy">
+              <img class="project-thumb" src="assets/projects/raio-x-dados.png" alt="Prévia da análise Raio-X do Mercado de Dados no Brasil" width="1280" height="720" loading="lazy" decoding="async">
               <span class="project-thumb-overlay" data-i18n="proj.preview">Ver detalhes</span>
             </button>
             <div class="project-body">
@@ -349,7 +403,7 @@
 
           <article class="project-card" data-category="fullstack" data-ats-project="rotafacil">
             <button type="button" class="project-thumb-btn" data-project-id="rotafacil" aria-label="Ver detalhes de Rota Fácil" data-i18n-aria="proj.openRotaFacil">
-              <img class="project-thumb" src="assets/projects/rota-facil.png" alt="Prévia da aplicação Rota Fácil" loading="lazy">
+              <img class="project-thumb" src="assets/projects/rota-facil.png" alt="Prévia da aplicação Rota Fácil" width="1024" height="576" loading="lazy" decoding="async">
               <span class="project-thumb-overlay" data-i18n="proj.preview">Ver detalhes</span>
             </button>
             <div class="project-body">
@@ -380,7 +434,7 @@
 
           <article class="project-card" data-category="web">
             <button type="button" class="project-thumb-btn" data-project-id="fies" aria-label="Ver detalhes de Calculadora FIES" data-i18n-aria="proj.openFies">
-              <img class="project-thumb" src="assets/projects/calculadora-fies.png" alt="Prévia da aplicação Calculadora FIES" loading="lazy">
+              <img class="project-thumb" src="assets/projects/calculadora-fies.png" alt="Prévia da aplicação Calculadora FIES" width="1024" height="576" loading="lazy" decoding="async">
               <span class="project-thumb-overlay" data-i18n="proj.preview">Ver detalhes</span>
             </button>
             <div class="project-body">
@@ -411,7 +465,7 @@
 
           <article class="project-card" data-category="web">
             <button type="button" class="project-thumb-btn" data-project-id="imc" aria-label="Ver detalhes de Calculadora IMC" data-i18n-aria="proj.openImc">
-              <img class="project-thumb" src="assets/projects/calculadora-imc.png" alt="Prévia da aplicação Calculadora IMC" loading="lazy">
+              <img class="project-thumb" src="assets/projects/calculadora-imc.png" alt="Prévia da aplicação Calculadora IMC" width="1024" height="576" loading="lazy" decoding="async">
               <span class="project-thumb-overlay" data-i18n="proj.preview">Ver detalhes</span>
             </button>
             <div class="project-body">
@@ -442,7 +496,7 @@
 
           <article class="project-card" data-category="web">
             <button type="button" class="project-thumb-btn" data-project-id="portfolio" aria-label="Ver detalhes de Meu Portfólio" data-i18n-aria="proj.openPortfolio">
-              <img class="project-thumb" src="assets/projects/meu-portifolio.png" alt="Prévia do projeto Meu Portfólio" loading="lazy">
+              <img class="project-thumb" src="assets/projects/meu-portifolio.png" alt="Prévia do projeto Meu Portfólio" width="1024" height="576" loading="lazy" decoding="async">
               <span class="project-thumb-overlay" data-i18n="proj.preview">Ver detalhes</span>
             </button>
             <div class="project-body">
@@ -473,7 +527,7 @@
 
           <article class="project-card" data-category="web">
             <button type="button" class="project-thumb-btn" data-project-id="signos" aria-label="Ver detalhes de Signos" data-i18n-aria="proj.openSignos">
-              <img class="project-thumb" src="assets/projects/signos.png" alt="Prévia da aplicação Signos" loading="lazy">
+              <img class="project-thumb" src="assets/projects/signos.png" alt="Prévia da aplicação Signos" width="816" height="914" loading="lazy" decoding="async">
               <span class="project-thumb-overlay" data-i18n="proj.preview">Ver detalhes</span>
             </button>
             <div class="project-body">
@@ -613,12 +667,12 @@
           <form id="contact-form" class="contact-form" novalidate>
             <div class="form-row">
               <label for="sender-name" data-i18n="contact.nameLabel">Nome</label>
-              <input id="sender-name" name="name" type="text" required placeholder="Seu nome" data-i18n-placeholder="contact.namePlaceholder">
+              <input id="sender-name" name="name" type="text" autocomplete="name" required placeholder="Seu nome" data-i18n-placeholder="contact.namePlaceholder">
             </div>
 
             <div class="form-row">
               <label for="sender-email" data-i18n="contact.emailLabel">E-mail</label>
-              <input id="sender-email" name="email" type="email" required placeholder="seu@email.com" data-i18n-placeholder="contact.emailPlaceholder">
+              <input id="sender-email" name="email" type="email" autocomplete="email" required placeholder="seu@email.com" data-i18n-placeholder="contact.emailPlaceholder">
             </div>
 
             <div class="form-row">
@@ -672,13 +726,19 @@
     </footer>
   </div>
 
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Voltar ao topo" data-i18n-aria="controls.backToTop" title="Voltar ao topo" data-i18n-title="controls.backToTop" hidden>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
   <a class="whatsapp-fab js-whatsapp-link" href="https://wa.me/5585985221780?text=Ol%C3%A1%2C%20Jos%C3%A9%20Mota!%20Vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener noreferrer" aria-label="Conversar no WhatsApp" data-i18n-aria="contact.whatsappDirect" title="WhatsApp">
     <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
       <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .15 5.34.15 11.91c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.85 11.85 0 0 0 5.73 1.46h.01c6.57 0 11.91-5.34 11.91-11.91 0-3.18-1.24-6.17-3.46-8.41zM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.45-4.44 9.89-9.88 9.89zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.48-1.75-1.65-2.04-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"></path>
     </svg>
   </a>
 
-  <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+  <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-summary" hidden>
     <div class="modal-dialog">
       <button id="modal-close" class="modal-close" type="button" aria-label="Fechar detalhes do projeto" data-i18n-aria="modal.closeAria">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -688,7 +748,7 @@
       </button>
 
       <div class="modal-media">
-        <img id="modal-image" src="" alt="">
+        <img id="modal-image" alt="" decoding="async">
       </div>
 
       <div class="modal-content">

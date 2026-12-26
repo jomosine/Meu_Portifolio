@@ -7,7 +7,10 @@
   const translations = {
     'pt-BR': {
       'doc.title': 'Portfólio — José Mota e Silva Neto',
+      'nav.skip': 'Pular para o conteúdo principal',
       'nav.aria': 'Navegação principal',
+      'nav.menuOpen': 'Abrir menu de navegação',
+      'nav.menuClose': 'Fechar menu de navegação',
       'nav.objective': 'Objetivo',
       'nav.experience': 'Experiência',
       'nav.education': 'Formação',
@@ -19,11 +22,13 @@
       'controls.savePdf': 'Salvar PDF',
       'controls.themeToLight': 'Alternar para tema claro',
       'controls.themeToDark': 'Alternar para tema escuro',
+      'controls.backToTop': 'Voltar ao topo',
       'hero.aria': 'Informações pessoais',
       'hero.status': 'Disponível para estágio ou vaga júnior',
       'hero.headline': 'Análise e Desenvolvimento de Sistemas • Full Stack • Análise de Dados',
       'kpi.aria': 'Indicadores em destaque',
       'kpi.l1': 'Registros Analisados',
+      'kpi.v1': '22.686',
       'kpi.s1': 'Pesquisa State of Data Brazil',
       'kpi.l2': 'Projetos no GitHub',
       'kpi.s2': 'Dados, Full Stack e Web',
@@ -149,7 +154,10 @@
     },
     en: {
       'doc.title': 'Portfolio — José Mota e Silva Neto',
+      'nav.skip': 'Skip to main content',
       'nav.aria': 'Primary navigation',
+      'nav.menuOpen': 'Open navigation menu',
+      'nav.menuClose': 'Close navigation menu',
       'nav.objective': 'Objective',
       'nav.experience': 'Experience',
       'nav.education': 'Education',
@@ -161,11 +169,13 @@
       'controls.savePdf': 'Save PDF',
       'controls.themeToLight': 'Switch to light theme',
       'controls.themeToDark': 'Switch to dark theme',
+      'controls.backToTop': 'Back to top',
       'hero.aria': 'Personal information',
       'hero.status': 'Open to Internship or Junior Roles',
       'hero.headline': 'Systems Analysis & Development • Full Stack • Data Analysis',
       'kpi.aria': 'Highlighted metrics',
       'kpi.l1': 'Records Analyzed',
+      'kpi.v1': '22,686',
       'kpi.s1': 'State of Data Brazil survey',
       'kpi.l2': 'GitHub Projects',
       'kpi.s2': 'Data, Full Stack & Web',
@@ -498,6 +508,13 @@
   const themeToggleBtn = document.getElementById('theme-toggle');
   const langButtons = document.querySelectorAll('.lang-btn');
   const printBtn = document.getElementById('print-btn');
+  const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+  const navLinksList = document.getElementById('nav-links');
+  const navLinkItems = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+  const scrollProgress = document.getElementById('scroll-progress');
+  const scrollProgressBar = document.getElementById('scroll-progress-bar');
+  const scrollProgressReadout = document.getElementById('scroll-progress-readout');
+  const backToTopBtn = document.getElementById('back-to-top');
   const copyEmailBtn = document.getElementById('copy-email-btn');
   const contactForm = document.getElementById('contact-form');
   const formFeedback = document.getElementById('form-feedback');
@@ -514,6 +531,15 @@
   const modalCloseFooterBtn = document.getElementById('modal-close-footer');
   let activeProjectId = null;
   let lastFocusedTrigger = null;
+  let copyEmailTimer = null;
+  let activeExpTabBeforePrint = null;
+
+  function setMobileMenuOpen(isOpen) {
+    if (!mobileMenuToggle || !navLinksList) return;
+    navLinksList.classList.toggle('is-open', isOpen);
+    mobileMenuToggle.setAttribute('aria-expanded', String(isOpen));
+    mobileMenuToggle.setAttribute('aria-label', isOpen ? t('nav.menuClose') : t('nav.menuOpen'));
+  }
 
   function t(key) {
     return (translations[currentLang] && translations[currentLang][key]) || translations['pt-BR'][key] || key;
@@ -585,8 +611,127 @@
     }
 
     applyTheme(currentTheme);
+    if (mobileMenuToggle) {
+      const isMenuOpen = mobileMenuToggle.getAttribute('aria-expanded') === 'true';
+      mobileMenuToggle.setAttribute('aria-label', isMenuOpen ? t('nav.menuClose') : t('nav.menuOpen'));
+    }
     if (activeProjectId && projectModal && !projectModal.hidden) {
       renderProjectModal(activeProjectId);
+    }
+  }
+
+  if (mobileMenuToggle && navLinksList) {
+    mobileMenuToggle.addEventListener('click', () => {
+      const isOpen = mobileMenuToggle.getAttribute('aria-expanded') === 'true';
+      setMobileMenuOpen(!isOpen);
+    });
+
+    navLinkItems.forEach((link) => {
+      link.addEventListener('click', () => setMobileMenuOpen(false));
+    });
+
+    document.addEventListener('click', (event) => {
+      if (
+        mobileMenuToggle.getAttribute('aria-expanded') === 'true' &&
+        !navLinksList.contains(event.target) &&
+        !mobileMenuToggle.contains(event.target)
+      ) {
+        setMobileMenuOpen(false);
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 860) {
+        setMobileMenuOpen(false);
+      }
+    }, { passive: true });
+  }
+
+  function initScrollIndicators() {
+    const trackedSections = navLinkItems
+      .map((link) => {
+        const id = link.getAttribute('href').slice(1);
+        const section = document.getElementById(id);
+        if (!section) return null;
+        const tagEl = section.querySelector('.section-tag');
+        const code = tagEl ? tagEl.textContent.trim() : '//';
+        return { id, link, section, code };
+      })
+      .filter(Boolean);
+
+    let scrollRafId = 0;
+
+    const updateScrollUI = () => {
+      scrollRafId = 0;
+      const scrollY = window.scrollY || window.pageYOffset;
+      const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      const progress = maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
+      const pctFloat = progress * 100;
+      const pctInt = Math.round(pctFloat);
+
+      if (scrollProgressBar) {
+        scrollProgressBar.style.transform = `scaleX(${progress.toFixed(4)})`;
+      }
+
+      if (scrollProgress) {
+        scrollProgress.style.setProperty('--scroll-pct', `${pctFloat.toFixed(2)}%`);
+        scrollProgress.classList.toggle('is-active', scrollY > 12);
+      }
+
+      if (backToTopBtn) {
+        backToTopBtn.hidden = scrollY < 420;
+      }
+
+      let currentCode = '// 00';
+      if (trackedSections.length > 0) {
+        const offset = 120;
+        let currentId = null;
+
+        for (let i = 0; i < trackedSections.length; i += 1) {
+          const rect = trackedSections[i].section.getBoundingClientRect();
+          if (rect.top <= offset) {
+            currentId = trackedSections[i].id;
+            currentCode = trackedSections[i].code;
+          }
+        }
+
+        if (maxScroll > 0 && scrollY >= maxScroll - 24) {
+          const lastSection = trackedSections[trackedSections.length - 1];
+          currentId = lastSection.id;
+          currentCode = lastSection.code;
+        }
+
+        trackedSections.forEach(({ id, link }) => {
+          const isCurrent = id === currentId;
+          link.classList.toggle('is-active', isCurrent);
+          if (isCurrent) {
+            link.setAttribute('aria-current', 'location');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+      }
+
+      if (scrollProgressReadout) {
+        scrollProgressReadout.textContent = `${currentCode} · ${pctInt}%`;
+      }
+    };
+
+    const onScroll = () => {
+      if (!scrollRafId) {
+        scrollRafId = window.requestAnimationFrame(updateScrollUI);
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    updateScrollUI();
+
+    if (backToTopBtn) {
+      backToTopBtn.addEventListener('click', () => {
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+      });
     }
   }
 
@@ -657,6 +802,7 @@
   if (printBtn) {
     printBtn.addEventListener('click', () => {
       // ATS export: force a clean, text-first, single-column resume layout.
+      activeExpTabBeforePrint = expTabs.find((tab) => tab.classList.contains('is-active')) || expTabs[0] || null;
       document.documentElement.classList.add('ats-print');
       expPanels.forEach((panel) => {
         panel.hidden = panel.id === 'panel-exp-previous';
@@ -666,9 +812,12 @@
 
     window.addEventListener('afterprint', () => {
       document.documentElement.classList.remove('ats-print');
-      expPanels.forEach((panel) => {
-        panel.hidden = panel.id === 'panel-exp-previous';
-      });
+      if (activeExpTabBeforePrint) {
+        activateExpTab(activeExpTabBeforePrint);
+        activeExpTabBeforePrint = null;
+      } else if (expTabs[0]) {
+        activateExpTab(expTabs[0]);
+      }
     });
   }
 
@@ -762,9 +911,41 @@
     });
   }
 
+  function getModalFocusableElements() {
+    if (!projectModal) return [];
+    return Array.from(
+      projectModal.querySelectorAll(
+        'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )
+    ).filter((el) => el.offsetParent !== null);
+  }
+
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && projectModal && !projectModal.hidden) {
-      closeProjectModal();
+    if (event.key === 'Escape') {
+      if (projectModal && !projectModal.hidden) {
+        closeProjectModal();
+        return;
+      }
+      if (mobileMenuToggle && mobileMenuToggle.getAttribute('aria-expanded') === 'true') {
+        setMobileMenuOpen(false);
+        mobileMenuToggle.focus();
+      }
+      return;
+    }
+
+    if (event.key === 'Tab' && projectModal && !projectModal.hidden) {
+      const focusable = getModalFocusableElements();
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     }
   });
 
@@ -776,40 +957,78 @@
       } catch (e) {
         const temp = document.createElement('input');
         temp.value = EMAIL_ADDRESS;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        temp.style.pointerEvents = 'none';
         document.body.appendChild(temp);
         temp.select();
         document.execCommand('copy');
         document.body.removeChild(temp);
       }
       if (labelSpan) {
+        if (copyEmailTimer) clearTimeout(copyEmailTimer);
         labelSpan.textContent = t('contact.copiedEmail');
-        setTimeout(() => {
+        copyEmailTimer = setTimeout(() => {
           labelSpan.textContent = t('contact.copyEmail');
+          copyEmailTimer = null;
         }, 2200);
       }
     });
   }
 
   if (contactForm) {
+    const formFields = [
+      document.getElementById('sender-name'),
+      document.getElementById('sender-email'),
+      document.getElementById('sender-subject'),
+      document.getElementById('sender-message')
+    ].filter(Boolean);
+
+    const clearFieldError = (field) => {
+      field.classList.remove('is-invalid');
+      field.removeAttribute('aria-invalid');
+    };
+
+    formFields.forEach((field) => {
+      field.addEventListener('input', () => clearFieldError(field));
+    });
+
     contactForm.addEventListener('submit', (event) => {
       event.preventDefault();
       const submitter = event.submitter;
       const channel = submitter && submitter.dataset.channel ? submitter.dataset.channel : 'whatsapp';
 
-      const name = document.getElementById('sender-name').value.trim();
-      const email = document.getElementById('sender-email').value.trim();
-      const subject = document.getElementById('sender-subject').value.trim();
-      const message = document.getElementById('sender-message').value.trim();
+      const nameField = document.getElementById('sender-name');
+      const emailField = document.getElementById('sender-email');
+      const subjectField = document.getElementById('sender-subject');
+      const messageField = document.getElementById('sender-message');
 
-      if (!name || !email || !subject || !message) {
+      formFields.forEach(clearFieldError);
+
+      const name = nameField.value.trim();
+      const email = emailField.value.trim();
+      const subject = subjectField.value.trim();
+      const message = messageField.value.trim();
+
+      const emptyFields = formFields.filter((field) => !field.value.trim());
+      if (emptyFields.length > 0) {
+        emptyFields.forEach((field) => {
+          field.classList.add('is-invalid');
+          field.setAttribute('aria-invalid', 'true');
+        });
         formFeedback.textContent = t('contact.errRequired');
         formFeedback.className = 'form-feedback is-error';
+        emptyFields[0].focus();
         return;
       }
 
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        emailField.classList.add('is-invalid');
+        emailField.setAttribute('aria-invalid', 'true');
         formFeedback.textContent = t('contact.errEmail');
         formFeedback.className = 'form-feedback is-error';
+        emailField.focus();
         return;
       }
 
@@ -1071,7 +1290,11 @@
         ctx.strokeStyle = `rgba(${rgb}, ${isLight ? 0.4 : 0.45})`;
         ctx.lineWidth = 1;
         ctx.beginPath();
-        ctx.roundRect(boxX, boxY, boxW, boxH, 5);
+        if (typeof ctx.roundRect === 'function') {
+          ctx.roundRect(boxX, boxY, boxW, boxH, 5);
+        } else {
+          ctx.rect(boxX, boxY, boxW, boxH);
+        }
         ctx.fill();
         ctx.stroke();
 
@@ -1106,5 +1329,6 @@
   }
 
   initCursorEffects();
+  initScrollIndicators();
   applyLanguage(currentLang);
 })();

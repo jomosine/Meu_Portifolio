@@ -1663,6 +1663,164 @@ main{
 }
 
 /* Floating WhatsApp Button */
+.magnet-wrapper{
+  position: relative;
+  display: inline-flex;
+  align-items: stretch;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.magnet-inner{
+  display: inline-flex;
+  align-items: stretch;
+  justify-content: center;
+  will-change: transform;
+}
+
+.magnet-wrapper--block,
+.magnet-wrapper--block .magnet-inner,
+.magnet-wrapper--block .magnet-inner > *{
+  display: flex;
+  width: 100%;
+}
+
+.magnet-wrapper--flex{
+  flex: 1;
+  min-width: 165px;
+}
+
+.magnet-wrapper--flex .magnet-inner,
+.magnet-wrapper--flex .magnet-inner > *{
+  width: 100%;
+}
+
+.magnet-wrapper--modal-cta{
+  flex: 1;
+  min-width: 200px;
+}
+
+.magnet-wrapper--modal-cta .magnet-inner,
+.magnet-wrapper--modal-cta .magnet-inner > *{
+  width: 100%;
+}
+
+.magnet-wrapper--card,
+.magnet-wrapper--card .magnet-inner,
+.magnet-wrapper--card .edu-card,
+.magnet-wrapper--card .kpi-card{
+  width: 100%;
+  height: 100%;
+}
+
+.magnet-wrapper--card .edu-card:hover,
+.magnet-wrapper--card .kpi-card:hover{
+  transform: none;
+}
+
+.magnet-wrapper[data-magnet-active] .edu-card,
+.magnet-wrapper[data-magnet-active] .kpi-card{
+  border-color: var(--emerald-bright);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3), 0 0 20px rgba(16, 185, 129, 0.18);
+}
+
+:root[data-theme="light"] .magnet-wrapper[data-magnet-active] .edu-card,
+:root[data-theme="light"] .magnet-wrapper[data-magnet-active] .kpi-card{
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.1), 0 0 16px rgba(5, 150, 105, 0.14);
+}
+
+.skills-list li.magnet-list-item,
+.skills-list li.magnet-list-item:hover,
+.soft-skills-list li.magnet-list-item{
+  padding: 0;
+  border: 0;
+  background: transparent;
+  transform: none;
+}
+
+.skills-list li.magnet-list-item > .magnet-inner{
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  cursor: default;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.skills-list li.magnet-list-item[data-magnet-active] > .magnet-inner{
+  border-color: var(--emerald-bright);
+  color: var(--emerald-bright);
+  background: rgba(16, 185, 129, 0.14);
+  box-shadow: 0 0 18px rgba(16, 185, 129, 0.26);
+}
+
+.soft-skills-list li.magnet-list-item > .magnet-inner{
+  font-size: 0.85rem;
+  color: var(--text);
+  background: var(--soft-pill-bg);
+  border: 1px solid var(--border);
+  padding: 0.32rem 0.72rem;
+  border-radius: 8px;
+  cursor: default;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.soft-skills-list li.magnet-list-item[data-magnet-active] > .magnet-inner{
+  border-color: var(--emerald-bright);
+  color: var(--emerald-bright);
+  background: rgba(16, 185, 129, 0.14);
+  box-shadow: 0 0 16px rgba(16, 185, 129, 0.24);
+}
+
+.magnet-wrapper--fab-whatsapp{
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 45;
+}
+
+.magnet-wrapper--fab-whatsapp .whatsapp-fab{
+  position: static;
+  right: auto;
+  bottom: auto;
+}
+
+.magnet-wrapper--fab-top{
+  position: fixed;
+  right: 1.4rem;
+  bottom: 5.15rem;
+  z-index: 44;
+}
+
+.magnet-wrapper--fab-top .back-to-top{
+  position: static;
+  right: auto;
+  bottom: auto;
+}
+
+.magnet-wrapper[data-magnet-active] .action-pill,
+.magnet-wrapper[data-magnet-active] .print-btn,
+.magnet-wrapper[data-magnet-active] .project-details-btn,
+.magnet-wrapper[data-magnet-active] .copy-email-btn,
+.magnet-wrapper[data-magnet-active] .btn-submit--email{
+  border-color: var(--emerald-bright);
+  box-shadow: 0 0 18px rgba(16, 185, 129, 0.24);
+}
+
+.magnet-wrapper[data-magnet-active] .whatsapp-cta,
+.magnet-wrapper[data-magnet-active] .btn-submit--whatsapp,
+.magnet-wrapper[data-magnet-active] .whatsapp-fab{
+  box-shadow: 0 10px 28px rgba(16, 185, 129, 0.48);
+}
+
+.magnet-wrapper[data-magnet-active] .photo-wrap{
+  box-shadow: 0 0 36px rgba(52, 211, 153, 0.4);
+}
+
 .whatsapp-fab{
   position: fixed;
   right: 1.25rem;
@@ -1785,6 +1943,8 @@ main{
   .topbar,
   .skip-link,
   .back-to-top,
+  .magnet-wrapper--fab-top,
+  .magnet-wrapper--fab-whatsapp,
   .cursor-spotlight,
   .cursor-particles,
   .kpi-strip,
@@ -1797,6 +1957,21 @@ main{
   .whatsapp-fab,
   #contato{
     display: none !important;
+  }
+
+  .magnet-wrapper,
+  .magnet-inner{
+    display: contents !important;
+    transform: none !important;
+  }
+
+  .skills-list li.magnet-list-item > .magnet-inner,
+  .soft-skills-list li.magnet-list-item > .magnet-inner{
+    display: inline !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
   }
 
   .exp-tabpanel[hidden]{
@@ -1870,6 +2045,8 @@ main{
   html.ats-print .topbar,
   html.ats-print .skip-link,
   html.ats-print .back-to-top,
+  html.ats-print .magnet-wrapper--fab-top,
+  html.ats-print .magnet-wrapper--fab-whatsapp,
   html.ats-print .photo-wrap,
   html.ats-print .kpi-strip,
   html.ats-print .status-badge,

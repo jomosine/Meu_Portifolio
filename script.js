@@ -87,7 +87,7 @@
       'proj.viewGrid': 'Grade',
       'proj.galleryAria': 'Galeria interativa de projetos em acordeão',
       'proj.galleryHint': 'Passe o cursor ou use as setas para expandir • Clique no projeto aberto para ver detalhes',
-      'proj.fAll': 'Todos (6)',
+      'proj.fAll': 'Todos (7)',
       'proj.fData': 'Dados',
       'proj.fFullstack': 'Full Stack',
       'proj.fWeb': 'Web / Apps',
@@ -108,6 +108,9 @@
       'proj.t6': 'Dados',
       'proj.n6': 'Raio-X do Mercado de Dados',
       'proj.d6': 'Análise exploratória de 22.686 respostas da pesquisa State of Data Brazil (2019–2025/26) em Python.',
+      'proj.t7': 'Dados',
+      'proj.n7': 'CineData — Filmes & Séries',
+      'proj.d7': 'Pipeline ETL, análise exploratória (1980–2026) e dashboard interativo em Python, Streamlit e Plotly.',
       'proj.cta': 'Ver no GitHub',
       'proj.preview': 'Ver detalhes',
       'proj.details': 'Ver detalhes',
@@ -117,6 +120,7 @@
       'proj.openPortfolio': 'Ver detalhes de Meu Portfólio',
       'proj.openSignos': 'Ver detalhes de Signos',
       'proj.openRaiox': 'Ver detalhes de Raio-X do Mercado de Dados',
+      'proj.openFilmes': 'Ver detalhes de Filmes e Séries (CineData)',
       'modal.closeAria': 'Fechar detalhes do projeto',
       'modal.featuresTitle': 'Principais funcionalidades',
       'modal.stackTitle': 'Tecnologias utilizadas',
@@ -239,7 +243,7 @@
       'proj.viewGrid': 'Grid',
       'proj.galleryAria': 'Interactive project accordion gallery',
       'proj.galleryHint': 'Hover or use arrow keys to expand • Click the open project for details',
-      'proj.fAll': 'All (6)',
+      'proj.fAll': 'All (7)',
       'proj.fData': 'Data',
       'proj.fFullstack': 'Full Stack',
       'proj.fWeb': 'Web / Apps',
@@ -260,6 +264,9 @@
       'proj.t6': 'Data',
       'proj.n6': 'Brazil Data Market X-Ray',
       'proj.d6': 'Exploratory analysis of 22,686 responses from the State of Data Brazil survey (2019–2025/26) in Python.',
+      'proj.t7': 'Data',
+      'proj.n7': 'CineData — Movies & Series',
+      'proj.d7': 'ETL pipeline, exploratory analysis (1980–2026), and interactive dashboard in Python, Streamlit, and Plotly.',
       'proj.cta': 'View on GitHub',
       'proj.preview': 'View details',
       'proj.details': 'View details',
@@ -269,6 +276,7 @@
       'proj.openPortfolio': 'View details for My Portfolio',
       'proj.openSignos': 'View details for Zodiac Signs',
       'proj.openRaiox': 'View details for Brazil Data Market X-Ray',
+      'proj.openFilmes': 'View details for Movies & Series (CineData)',
       'modal.closeAria': 'Close project details',
       'modal.featuresTitle': 'Key features',
       'modal.stackTitle': 'Technologies used',
@@ -507,6 +515,49 @@
           'Breakdown of roles, seniority levels, and regional distribution across 20,409 active professionals with reported salaries.',
           'Historical salary progression analysis and current work models (remote, hybrid, on-site) vs. ideal preference.',
           'Generative AI adoption study across seniority levels and 6 high-resolution (300 dpi) visualizations.'
+        ]
+      }
+    },
+    filmes: {
+      image: 'assets/projects/filmes-series.png',
+      repo: 'https://github.com/jomosine/filmes_series',
+      stack: ['Python', 'Pandas', 'Plotly', 'Streamlit', 'Parquet / PyArrow', 'Jupyter', 'Pytest'],
+      'pt-BR': {
+        tag: 'Análise de Dados',
+        title: 'CineData — Análise de Filmes e Séries',
+        alt: 'Prévia do projeto CineData — Análise de Filmes e Séries',
+        summary:
+          'Projeto ponta a ponta de análise de dados sobre filmes e séries (1980–2026), com geração de dataset sintético realista, pipeline de limpeza e enriquecimento ETL (CSV e Parquet), notebooks de EDA e dashboard interativo em Streamlit + Plotly.',
+        metrics: [
+          { value: '1.800', label: 'Títulos analisados', sub: 'Filmes e Séries (1980–2026)' },
+          { value: '13', label: 'Gêneros catalogados', sub: 'Cinema, TV & 6 Streamings' },
+          { value: '2 notebooks', label: 'Análise exploratória', sub: 'Temporal, Notas & ROI' },
+          { value: 'ETL + App', label: 'Pipeline & Dashboard', sub: 'Parquet, Streamlit & Pytest' }
+        ],
+        features: [
+          'Pipeline ETL completo (src/generate_data.py e src/etl.py) com limpeza, padronização, métricas derivadas e exportação em CSV e Parquet.',
+          'Dois Jupyter Notebooks de EDA cobrindo evolução temporal na era do streaming, duração, gêneros, notas, orçamento, receita e ROI.',
+          'Dashboard interativo CineData em Streamlit + Plotly com filtros dinâmicos, visão rápida em pílulas, comparador lado a lado e análise financeira.',
+          'Módulo analítico reutilizável (src/analytics.py) validado por testes automatizados em Pytest (tests/test_pipeline.py).'
+        ]
+      },
+      en: {
+        tag: 'Data Analysis',
+        title: 'CineData — Movies & Series Analysis',
+        alt: 'Preview of the CineData — Movies & Series Analysis project',
+        summary:
+          'End-to-end data analysis project on movies and TV series (1980–2026), featuring realistic synthetic dataset generation, ETL cleaning and enrichment pipeline (CSV & Parquet), EDA notebooks, and an interactive Streamlit + Plotly dashboard.',
+        metrics: [
+          { value: '1,800', label: 'Titles analyzed', sub: 'Movies & Series (1980–2026)' },
+          { value: '13', label: 'Cataloged genres', sub: 'Cinema, TV & 6 Streamings' },
+          { value: '2 notebooks', label: 'Exploratory analysis', sub: 'Trends, Ratings & ROI' },
+          { value: 'ETL + App', label: 'Pipeline & Dashboard', sub: 'Parquet, Streamlit & Pytest' }
+        ],
+        features: [
+          'Full ETL pipeline (src/generate_data.py & src/etl.py) handling data cleaning, standardization, derived metrics, and CSV/Parquet export.',
+          'Two EDA Jupyter Notebooks exploring streaming-era trends, runtime, genres, ratings, budget, revenue, and ROI.',
+          'Interactive CineData Streamlit + Plotly dashboard with sidebar filters, quick preset pills, side-by-side comparison, and financial ROI charts.',
+          'Reusable analytics module (src/analytics.py) covered by automated Pytest unit tests (tests/test_pipeline.py).'
         ]
       }
     }
@@ -801,6 +852,7 @@
 
   const galleryOrder = [
     { id: 'raiox', category: 'dados', descKey: 'proj.d6' },
+    { id: 'filmes', category: 'dados', descKey: 'proj.d7' },
     { id: 'rotafacil', category: 'fullstack', descKey: 'proj.d3' },
     { id: 'fies', category: 'web', descKey: 'proj.d1' },
     { id: 'imc', category: 'web', descKey: 'proj.d2' },
